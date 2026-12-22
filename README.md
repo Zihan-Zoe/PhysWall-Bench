@@ -20,7 +20,7 @@
 
 ---
 
-## 1. Freeze Time (`0 ms` Pause): Counterfactual Control (57 Episodes)
+## 1. Turn-Based Mode (`0 ms` Delay): Counterfactual Control (57 Episodes)
 
 Same physics, **paused between every move**.
 
@@ -30,7 +30,7 @@ Same physics, **paused between every move**.
 ### `R2` Blackout & `R3` Ice-Cliff · Skydive `R2` (+State `100%`) | `gpt-6.2-sol R2` (Pixels `0%`) | Skydive `R3` (Pixels `100%`)
 ![Turn-Based R2 and R3 Counterfactual](results/live_gifs/turnbased_R2_R3_counterfactual.gif)
 
-| Task | `1×` Real-Time (Skydive) | `0 ms` Pause · Pure Visual | `0 ms` Pause · Visual + State |
+| Task | `1×` Real-Time (Skydive) | Turn-Based (`0 ms` Delay) · Pure Visual | Turn-Based (`0 ms` Delay) · Visual + State |
 |---|---:|---:|---:|
 | **`T1b / R1b`** CartPole-Swingup | `0.0%` (`0/3`) | Skydive: **`0.0%`** (`0/2`) | Skydive: **`100.0%`** (`2/2`) |
 | **`T2 / R2`** Blind-CartPole (`300 ms`) | `0.0%` (`0/3`) | Skydive: `33%` · `gpt-6.2-sol`: **`0%`** · `Qwen-8B`: `0%` | Skydive / `gpt-6.2-sol`: **`100%`** · `Qwen-8B`: `0%` |

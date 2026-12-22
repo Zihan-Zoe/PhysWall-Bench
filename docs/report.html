@@ -115,7 +115,7 @@
 
   <h2>1. Core Conclusion: Slow System-2 Physics Exists &mdash; Fast Local World Models Remain Indispensable</h2>
   <p>
-    PhysWall-Bench decouples three orthogonal questions: (1) <em>Can frontier cloud VLMs reason about continuous dynamics if time pauses?</em> Yes&mdash;with exact state and paused time, GPT-6 models hit <strong>100%</strong> (even inventing multi-step action chunking!), whereas 8B VLMs fail at <strong>0%</strong>. (2) <em>Can they ground velocity accurately from raw pixels even at <code>0 ms</code> pause?</em> No&mdash;removing exact numbers drops <code>R1b</code>/<code>R2</code> from <code>100% &rarr; 0&ndash;33%</code>. (3) <em>Can slow System-2 reasoning (~2 s/step) or myopic <code>0 ms</code> visual servoing survive 1&times; real-time physics?</em> No&mdash;both collapse to <strong>0%</strong>, proving that <strong>fast edge-local internal dynamics and multi-step forward lookahead</strong> are physically indispensable.
+    PhysWall-Bench decouples three orthogonal questions: (1) <em>Can frontier cloud VLMs reason about continuous dynamics if time pauses?</em> Yes&mdash;with exact state and paused time, GPT-6 models hit <strong>100%</strong> (even inventing multi-step action chunking!), whereas 8B VLMs fail at <strong>0%</strong>. (2) <em>Can they ground velocity accurately from raw pixels even in turn-based mode (<code>0 ms</code> delay)?</em> No&mdash;removing exact numbers drops <code>R1b</code>/<code>R2</code> from <code>100% &rarr; 0&ndash;33%</code>. (3) <em>Can slow System-2 reasoning (~2 s/step) or myopic <code>0 ms</code> visual servoing survive 1&times; real-time physics?</em> No&mdash;both collapse to <strong>0%</strong>, proving that <strong>fast edge-local internal dynamics and multi-step forward lookahead</strong> are physically indispensable.
   </p>
 
   <figure>
@@ -274,8 +274,8 @@
       <tr>
         <th>Task (Identical Physics)</th>
         <th class="num">Real-Time (1&times;)<br/>Real Skydive</th>
-        <th class="num">0 ms Pause · Pure Visual</th>
-        <th class="num">0 ms Pause · Visual + Exact State</th>
+        <th class="num">Turn-Based (0 ms Delay) · Pure Visual</th>
+        <th class="num">Turn-Based (0 ms Delay) · Visual + Exact State</th>
       </tr>
     </thead>
     <tbody>
