@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysWall-Bench Leaderboard — Overall &amp; Per-Game Rankings</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 36px 22px 80px; }
+
+    header { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 2.15rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 1.02rem; color: var(--muted); max-width: 820px; margin: 0 auto 18px; }
+    .nav-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 15px; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--ink); cursor: pointer;
+    }
+    .btn:hover { background: #e2e8f0; text-decoration: none; }
+    .btn.primary { background: #0f172a; border-color: #0f172a; color: #fff; }
+    .btn.blue { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Highlight Awards Strip */
+    .awards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin: 26px 0 24px;
+    }
+    .award-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .award-label {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); margin-bottom: 4px;
+    }
+    .award-winner { font-size: 1.06rem; font-weight: 800; color: var(--ink); }
+    .award-detail { font-size: 0.83rem; color: #334155; margin-top: 3px; }
+
+    /* Game Tabs */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-top: 12px;
+    }
+    .tab {
+      padding: 8px 15px; border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+      background: #f8fafc; border: 1px solid var(--border); color: #334155; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .tab.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+
+    /* Controls Bar */
+    .controls {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin: 16px 0 12px; padding: 12px 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preset-btn {
+      padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .toggle-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; color: #1e293b; }
+
+    .tab-desc {
+      margin: 0 0 12px; font-size: 0.9rem; color: #334155;
+      background: var(--accent-soft); border: 1px solid #bfdbfe; border-left: 4px solid var(--accent);
+      padding: 10px 14px; border-radius: 7px;
+    }
+
+    /* Sortable Leaderboard Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th {
+      background: #f1f5f9; color: var(--ink); font-weight: 700; white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { background: #e2e8f0; }
+    th.sort-active { background: #dbeafe; color: #1e3a8a; }
+    .sort-arrow { font-size: 0.75rem; margin-left: 4px; opacity: 0.7; }
+    tr:last-child td { border-bottom: none; }
+    tr.row-human { background: #faf5ff; }
+    tr.row-you { background: #ecfdf5; }
+    tr.row-oracle { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .rank-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+      background: #e2e8f0; color: #334155;
+    }
+    .rank-1 { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .rank-2 { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; }
+    .rank-3 { background: #fed7aa; color: #9a3412; border: 1px solid #f97316; }
+
+    .player-name { font-weight: 800; color: var(--ink); font-size: 0.94rem; }
+    .player-sub { font-size: 0.77rem; color: #64748b; margin-top: 2px; }
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .tag-edge { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
+    .tag-human { background: var(--purple-soft); color: var(--purple); border: 1px solid #c4b5fd; }
+    .tag-cloud { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+    .tag-oracle { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+    .tag-ablation { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .tag-you { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+
+    .bar-wrap { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; min-width: 112px; }
+    .bar-bg { width: 64px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .good { color: var(--green); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .mid { color: var(--amber); font-weight: 700; }
+    .muted { color: #94a3b8; }
+
+    /* Formula & Upload Section */
+    .two-col {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px; margin-top: 26px;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px 20px; font-size: 0.87rem;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 1.02rem; }
+    .panel ul { margin: 6px 0 0; padding-left: 18px; color: #334155; }
+    .panel li { margin-bottom: 5px; }
+    .upload-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    input[type="text"] {
+      padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 0.86rem; width: 155px;
+    }
+    #uploadStatus { margin-top: 8px; font-size: 0.82rem; color: var(--green); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em; background: #e2e8f0; padding: 1px 5px; border-radius: 4px;
+    }
+    footer {
+      margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>PhysWall-Bench Leaderboard</h1>
+    <p class="subtitle">
+      Multi-Metric Overall &amp; Per-Game Rankings &mdash; Comparing <strong>Success Rate</strong>, <strong>Control Bandwidth (Hz)</strong>, <strong>Reaction Latency (ms)</strong>, <strong>Clear Speed (s)</strong>, <strong>Safety &amp; Survival Endurance</strong>, and <strong>Zero-Shot Adaptation</strong> across Local World Models, Human Challenger <strong>Zoe</strong>, Real OpenAI Skydive, and Exact-State Oracles.
+    </p>
+    <div class="nav-badges">
+      <a class="btn" href="index.html">&larr; Project Page</a>
+      <a class="btn blue" href="report.html">Technical Report</a>
+      <a class="btn primary" href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">Code (GitHub)</a>
+      <a class="btn" href="#submit">Test Your Own JSON Score</a>
+    </div>
+  </header>
+
+  <!-- MULTI-METRIC HIGHLIGHTS (PROVES DIFFERENT CONTENDERS WIN DIFFERENT DIMENSIONS!) -->
+  <div class="awards">
+    <div class="award-card">
+      <div class="award-label">Top Pixel / Edge World Model</div>
+      <div class="award-winner">Ref. VAJP (1.9M) &middot; 80.7 pts</div>
+      <div class="award-detail">64.0% Wall SR (T1a&ndash;T3) &middot; <strong>87.0 Hz</strong> (11.5 ms e2e) &middot; 0% T3 crash</div>
+    </div>
+    <div class="award-card" style="background:#faf5ff;border-color:#ddd6fe;">
+      <div class="award-label" style="color:#6d28d9;">Best Human Adaptation &amp; Non-MPC T3 Survival</div>
+      <div class="award-winner" style="color:#4c1d95;">Zoe (Human) &middot; 2.54 s (7.1&times;)</div>
+      <div class="award-detail">Peak <strong>68.4 ms (14.6 Hz)</strong> burst &middot; Outlasts Oracle React (0.92 s) &amp; Skydive (0.70 s) on T3</div>
+    </div>
+    <div class="award-card" style="background:#fffbeb;border-color:#fde68a;">
+      <div class="award-label" style="color:#b45309;">Fewest-Click Live T0 Clear</div>
+      <div class="award-winner" style="color:#78350f;">Real OpenAI Skydive &middot; 1.50 s</div>
+      <div class="award-detail">75.0% T0 SR (6/8) in just <strong>2 clicks</strong> &middot; Yet 0.65 Hz (1,544 ms) hits T1&ndash;T3 wall (0/14)</div>
+    </div>
+    <div class="award-card">
+      <div class="award-label">Theoretical State-Oracle Ceiling</div>
+      <div class="award-winner">Oracle Ideal (0 ms) &middot; 84.8 pts</div>
+      <div class="award-detail">100% on T0/T1/T3 at 0 ms &middot; Still <strong>0% on T2</strong> (300 ms blackout) without Fwd WM!</div>
+    </div>
+  </div>
+
+  <!-- GAME TABS -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="overall">Overall Leaderboard (All 5 Games)</button>
+    <button class="tab" data-tab="T0">T0 &middot; TwoRoom</button>
+    <button class="tab" data-tab="T1a">T1a &middot; Pendulum</button>
+    <button class="tab" data-tab="T1b">T1b &middot; CartPole</button>
+    <button class="tab" data-tab="T2">T2 &middot; Blind-CartPole</button>
+    <button class="tab" data-tab="T3">T3 &middot; Ice-Cliff</button>
+  </div>
+
+  <!-- SORT PRESETS & ORACLE FILTER -->
+  <div class="controls">
+    <div class="control-group" id="presetBar"></div>
+    <div class="control-group">
+      <label class="toggle-label">
+        <input type="checkbox" id="showOracles" checked />
+        Include Exact-State Theoretical Oracles
+      </label>
+    </div>
+  </div>
+
+  <div class="tab-desc" id="tabDesc"></div>
+
+  <!-- DYNAMIC SORTABLE TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead id="tblHead"></thead>
+      <tbody id="tblBody"></tbody>
+    </table>
+  </div>
+
+  <!-- FORMULA DISCLOSURE & LIVE LOCAL JSON CHALLENGE -->
+  <div class="two-col" id="submit">
+    <div class="panel">
+      <h3>Multi-Metric PhysWall Composite Index (0&ndash;100)</h3>
+      <p style="margin:0 0 6px;color:#334155;">
+        Because binary Success Rate alone hides crucial differences in control frequency, braking adaptation, survival endurance, and clear speed, the Overall <strong>PhysWall Index</strong> combines five normalized dimensions (and you can click <strong>any column header</strong> to re-rank by any individual metric!):
+      </p>
+      <ul>
+        <li><strong>40% Physical Wall SR:</strong> Mean SR across the 4 hard physical walls (<code>T1a</code>, <code>T1b</code>, <code>T2 @300ms</code>, <code>T3</code>).</li>
+        <li><strong>15% Calibration SR:</strong> Quasi-static <code>T0</code> TwoRoom completion rate.</li>
+        <li><strong>20% Control Bandwidth:</strong> Log-scaled control rate <code>100 &times; log10(1 + Hz) / log10(101)</code> (rewards high-frequency local loops &amp; rapid human bursts).</li>
+        <li><strong>15% Endurance &amp; Safety:</strong> Average normalized best survival across <code>T2</code> (<code>/ 2.50 s</code>) and <code>T3</code> (<code>/ 3.08 s</code>), capturing Zoe's 7.1&times; Ice-Cliff adaptation even before full clearance.</li>
+        <li><strong>10% T0 Clear Speed:</strong> Fastest <code>T0</code> clear efficiency <code>100 &times; min(1, 0.90 s / best_clear_s)</code>.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Challenge Zoe &amp; Preview Your Own Score Live!</h3>
+      <p style="margin:0 0 8px;color:#334155;">
+        Run <code>python -m physwall_bench.web_playground</code> locally, play <code>T0</code>&ndash;<code>T3</code>, click <strong>Export JSON Log</strong>, and load your <code>physwall_live_scorecard.json</code> below to instantly rank yourself against <strong>Zoe</strong>, <strong>Real OpenAI Skydive</strong>, and <strong>Ref. VAJP</strong> (100% in-browser, nothing uploaded):
+      </p>
+      <div class="upload-row">
+        <input type="text" id="challengerName" value="You (Human)" placeholder="Your Player Name" />
+        <input type="file" id="jsonFile" accept=".json" />
+      </div>
+      <div id="uploadStatus"></div>
+      <p style="margin:10px 0 0;font-size:0.8rem;color:#64748b;">
+        Want to be listed permanently on the public leaderboard? Open a GitHub Issue or PR on <a href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">PhysWall-Bench</a> with your exported JSON + auto-recorded GIFs from <code>live_recordings/</code>!
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    PhysWall-Bench Leaderboard (2026) &middot;
+    <a href="index.html">Project Page</a> &middot;
+    <a href="report.html">Technical Report</a> &middot;
+    <a href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">GitHub Repo</a>
+  </footer>
+
+</div>
+
+<script>
+// 100% Real Verified Data from physwall_axis0_to_3.json (50 held-out seeds) & live_human_and_real_skydive_v2.json (34 live episodes)
+const BASE_PLAYERS = [
+  {
+    id: "oracle_ideal",
+    name: "Oracle Ideal (0 ms + MPC)",
+    sub: "Exact simulator qpos/qvel · Analytical MPC · Zero GUI overhead",
+    tag: "Oracle Ceiling",
+    tagClass: "tag-oracle",
+    rowClass: "row-oracle",
+    isOracle: true,
+    overall: { latency_ms: 0.0, rate_hz: 100.0, episodes: 250 },
+    T0:  { sr: 100.0, best_clear: 0.90, mean_clear: 1.44, latency_ms: 0.0, rate_hz: 20.0, cmds: null, crash: 0.0, notes: "0 ms exact-state ceiling" },
+    T1a: { sr: 100.0, latency_ms: 0.0, peak_ms: 0.0, rate_hz: 50.0, upright_best: 11.00, upright_mean: 7.84, notes: "Energy shaping + PD (50 seeds)" },
+    T1b: { sr: 100.0, latency_ms: 0.0, peak_ms: 0.0, rate_hz: 100.0, upright_best: 2.85, upright_mean: 2.83, notes: "Below ~75 ms Bode wall (50 seeds)" },
+    T2:  { sr: 0.0, sr_mean_200_400: 0.0, crash: 100.0, best_surv: 0.78, mean_surv: 0.78, latency_ms: 0.0, fwd_wm: "No (Visual Freeze)", notes: "Even at 0 ms, freezes in dark & falls at 0.78 s!" },
+    T3:  { sr: 100.0, crash: 0.0, best_surv: 3.34, mean_surv: 3.08, best_clear: 2.84, latency_ms: 0.0, lookahead: "Exact MPC", notes: "Clearance-aware braking (0% crash)" }
+  },
+  {
+    id: "ref_vajp",
+    name: "Ref. VAJP (1.9M Edge WM)",
+    sub: "224x224 RGB + local proprio · Frozen DINOv2-S/14 · 180-220 task demos",
+    tag: "Edge WM · Pixels",
+    tagClass: "tag-edge",
+    rowClass: "",
+    isOracle: false,
+    overall: { latency_ms: 11.5, rate_hz: 87.0, episodes: 250 },
+    T0:  { sr: 86.0, best_clear: 1.15, mean_clear: 1.85, latency_ms: 10.99, rate_hz: 91.0, cmds: null, crash: 0.0, notes: "3.47 ms model / 10.99 ms pixel e2e (Fwd R²=0.936)" },
+    T1a: { sr: 30.0, latency_ms: 11.59, peak_ms: 3.63, rate_hz: 86.3, upright_best: null, upright_mean: null, notes: "3.63 ms model / 11.59 ms e2e (Fwd R²=0.785)" },
+    T1b: { sr: 42.0, latency_ms: 11.52, peak_ms: 3.60, rate_hz: 86.8, upright_best: null, upright_mean: null, notes: "3.60 ms model / 11.52 ms e2e (Fwd R²=0.925)" },
+    T2:  { sr: 84.0, sr_mean_200_400: 90.0, crash: 16.0, best_surv: 2.50, mean_surv: 2.28, latency_ms: 11.57, fwd_wm: "Yes (Latent Rollout)", notes: "98% @200ms, 84% @300ms, 88% @400ms dark" },
+    T3:  { sr: 100.0, crash: 0.0, best_surv: 3.06, mean_surv: 3.06, best_clear: 3.06, latency_ms: 20.16, lookahead: "+2 ms Latent Preplay", notes: "100% safe arrival, 0.0% cliff crashes (50 seeds)" }
+  },
+  {
+    id: "zoe_human",
+    name: "Zoe",
+    sub: "Human Challenger (Zero-Shot) · <1 ms Browser UI · 12 Live Episodes",
+    tag: "Human · 0-Shot",
+    tagClass: "tag-human",
+    rowClass: "row-human",
+    isOracle: false,
+    overall: { latency_ms: 124.5, rate_hz: 8.04, episodes: 12 },
+    T0:  { sr: 100.0, best_clear: 2.20, mean_clear: 2.20, latency_ms: 213.0, rate_hz: 4.69, cmds: 11, crash: 0.0, notes: "1/1 clean clear on first try (2.20 s)" },
+    T1a: { sr: 0.0, latency_ms: 113.3, peak_ms: 68.4, rate_hz: 8.83, upright_best: null, upright_mean: null, notes: "0/3 · Peak 68.4 ms (14.6 Hz) keypresses; ~200 ms eye-hand wall" },
+    T1b: { sr: 0.0, latency_ms: 348.8, peak_ms: 68.5, rate_hz: 2.87, upright_best: null, upright_mean: null, notes: "0/2 · Peak 68.5 ms (14.6 Hz) burst; biological delay >75 ms wall" },
+    T2:  { sr: 0.0, sr_mean_200_400: 0.0, crash: 100.0, best_surv: 1.36, mean_surv: 0.88, latency_ms: 174.6, fwd_wm: "Biological Intuition", notes: "0/4 @300ms dark · Best 1.36 s outlasts Oracle 0 ms (0.78 s)!" },
+    T3:  { sr: 0.0, crash: 100.0, best_surv: 2.54, mean_surv: 1.45, best_clear: null, latency_ms: 97.0, lookahead: "7.1× Mental Adaptation", notes: "0/2 · Jumped 0.36 s → 2.54 s (127 steps) in 1 trial!" }
+  },
+  {
+    id: "oracle_200",
+    name: "Oracle-Skydive (200 ms Bound)",
+    sub: "Idealized Cloud Upper Bound · Exact state + 200 ms delay (0 ms on T2/T3 React.)",
+    tag: "Oracle · 200 ms",
+    tagClass: "tag-oracle",
+    rowClass: "row-oracle",
+    isOracle: true,
+    overall: { latency_ms: 200.0, rate_hz: 5.0, episodes: 250 },
+    T0:  { sr: 100.0, best_clear: 0.90, mean_clear: 1.68, latency_ms: 200.0, rate_hz: 5.0, cmds: null, crash: 0.0, notes: "50/50 calibration pass at 200 ms" },
+    T1a: { sr: 8.0, latency_ms: 200.0, peak_ms: 200.0, rate_hz: 5.0, upright_best: 1.42, upright_mean: 0.51, notes: "Plunges 100% → 8% at 200 ms (4% at 300 ms)" },
+    T1b: { sr: 0.0, latency_ms: 200.0, peak_ms: 200.0, rate_hz: 5.0, upright_best: 0.23, upright_mean: 0.17, notes: "0.0% for every delay ≥ 100 ms" },
+    T2:  { sr: 0.0, sr_mean_200_400: 0.0, crash: 100.0, best_surv: 0.78, mean_surv: 0.78, latency_ms: 0.0, fwd_wm: "No (Visual Freeze)", notes: "Tested at 0 ms latency: falls at 0.78 s under 300 ms dark" },
+    T3:  { sr: 0.0, crash: 100.0, best_surv: 0.92, mean_surv: 0.66, best_clear: null, latency_ms: 0.0, lookahead: "None (0 ms Reactive)", notes: "100% fatal crash even at 0 ms (MPC 200 ms also 0%, best 1.06 s)" }
+  },
+  {
+    id: "real_skydive",
+    name: "Real OpenAI Skydive",
+    sub: "Live ChatGPT Desktop Streaming Agent (Zero-Shot) · 22 Live Episodes",
+    tag: "Live Cloud · 0-Shot",
+    tagClass: "tag-cloud",
+    rowClass: "",
+    isOracle: false,
+    overall: { latency_ms: 1543.8, rate_hz: 0.65, episodes: 22 },
+    T0:  { sr: 75.0, best_clear: 1.50, mean_clear: 2.77, latency_ms: 1918.0, rate_hz: 0.52, cmds: 2, crash: 0.0, notes: "6/8 clear · Blazing 1.50 s in just 2 clicks! (Self-resets on fail)" },
+    T1a: { sr: 0.0, latency_ms: 1568.5, peak_ms: 1433.4, rate_hz: 0.64, upright_best: null, upright_mean: null, notes: "0/5 · 6-11 cmds in 11 s (5-10× slower than Oracle bound)" },
+    T1b: { sr: 0.0, latency_ms: 1466.8, peak_ms: 1442.3, rate_hz: 0.68, upright_best: null, upright_mean: null, notes: "0/3 · 5 cmds in 4.5 s" },
+    T2:  { sr: 0.0, sr_mean_200_400: 0.0, crash: 100.0, best_surv: 1.36, mean_surv: 1.11, latency_ms: 1250.7, fwd_wm: "No (Screen Stream)", notes: "0/3 @300ms dark · 2 cmds/ep (0.87-1.36 s)" },
+    T3:  { sr: 0.0, crash: 100.0, best_surv: 0.70, mean_surv: 0.47, best_clear: null, latency_ms: 377.8, lookahead: "Reactive Cloud", notes: "0/3 · 100% cliff crash in 0.34-0.70 s (1-2 cmds)" }
+  },
+  {
+    id: "pure_bc",
+    name: "Pure-BC (No Forward WM)",
+    sub: "Strictly Matched T2 Ablation · Same 1.9M Backbone & 200 Demos as Ref. VAJP",
+    tag: "Ablation (T2)",
+    tagClass: "tag-ablation",
+    rowClass: "",
+    isOracle: false,
+    onlyTasks: ["T2"],
+    T2:  { sr: 36.0, sr_mean_200_400: 34.7, crash: 64.0, best_surv: 2.50, mean_surv: 1.48, latency_ms: 11.63, fwd_wm: "No (Ablated)", notes: "38% @200ms, 36% @300ms, 30% @400ms (proves Fwd WM gain)" }
+  },
+  {
+    id: "oracle_mpc_200",
+    name: "Oracle-MPC (200 ms Delay)",
+    sub: "Exact-State Lookahead MPC under 200 ms Cloud Delay (T3 Only)",
+    tag: "Oracle · 200 ms",
+    tagClass: "tag-oracle",
+    rowClass: "row-oracle",
+    isOracle: true,
+    onlyTasks: ["T3"],
+    T3:  { sr: 0.0, crash: 100.0, best_surv: 1.06, mean_surv: 0.88, best_clear: null, latency_ms: 200.0, lookahead: "Exact MPC (Delayed)", notes: "Even perfect lookahead crashes 100% under 200 ms delay!" }
+  }
+];
+
+let players = JSON.parse(JSON.stringify(BASE_PLAYERS));
+let currentTab = "overall";
+let sortKey = "composite";
+let sortAsc = false;
+
+function computeOverallMetrics(p) {
+  const wallSR = (p.T1a.sr + p.T1b.sr + p.T2.sr + p.T3.sr) / 4.0;
+  const meanSR = (p.T0.sr + p.T1a.sr + p.T1b.sr + p.T2.sr + p.T3.sr) / 5.0;
+  const bwScore = 100.0 * Math.log10(1.0 + Math.min(100.0, p.overall.rate_hz)) / Math.log10(101.0);
+  const t2End = Math.min(1.0, (p.T2.best_surv || 0) / 2.50);
+  const t3End = Math.min(1.0, (p.T3.best_surv || 0) / 3.08);
+  const survScore = 100.0 * (t2End + t3End) / 2.0;
+  const speedScore = p.T0.best_clear ? 100.0 * Math.min(1.0, 0.90 / p.T0.best_clear) : 0.0;
+  const composite = 0.40 * wallSR + 0.15 * p.T0.sr + 0.20 * bwScore + 0.15 * survScore + 0.10 * speedScore;
+  return {
+    composite: +composite.toFixed(1),
+    wallSR: +wallSR.toFixed(1),
+    meanSR: +meanSR.toFixed(1),
+    bwScore: +bwScore.toFixed(1),
+    survScore: +survScore.toFixed(1),
+    speedScore: +speedScore.toFixed(1),
+    latency_ms: p.overall.latency_ms,
+    rate_hz: p.overall.rate_hz,
+    t0_clear: p.T0.best_clear,
+    t3_surv: p.T3.best_surv
+  };
+}
+
+const TAB_CONFIG = {
+  overall: {
+    desc: "<strong>Overall Multi-Metric Ranking (T0&ndash;T3):</strong> Not ranked by Success Rate alone! Use the preset buttons or click any column header to compare Physical Wall Mastery, Control Frequency (Hz), Survival Endurance (T2+T3), and T0 Clear Speed.",
+    defaultSort: { key: "composite", asc: false },
+    presets: [
+      { label: "Balanced PhysWall Index", key: "composite", asc: false },
+      { label: "Physical Wall SR (T1a-T3)", key: "wallSR", asc: false },
+      { label: "Control Speed (Hz)", key: "rate_hz", asc: false },
+      { label: "Survival Endurance (T2+T3)", key: "survScore", asc: false },
+      { label: "T0 Fastest Clear (s)", key: "t0_clear", asc: true }
+    ],
+    cols: [
+      { key: "composite", label: "PhysWall Index", fmt: (v) => barCell(v, 100, "#2563eb", v.toFixed(1)), ascDefault: false },
+      { key: "wallSR", label: "Wall SR (T1-T3)", fmt: (v) => `<span class="${v >= 50 ? 'good' : (v > 0 ? 'mid' : 'bad')}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "meanSR", label: "All-5 SR", fmt: (v) => `${v.toFixed(1)}%`, ascDefault: false },
+      { key: "rate_hz", label: "Control Rate", fmt: (v) => `<span class="${v >= 50 ? 'good' : (v >= 5 ? '' : 'bad')}">${v.toFixed(v >= 10 ? 1 : 2)} Hz</span>`, ascDefault: false },
+      { key: "latency_ms", label: "Loop Latency", fmt: (v) => v === 0 ? `<span class="good">0.0 ms</span>` : `${v.toLocaleString(undefined,{maximumFractionDigits:1})} ms`, ascDefault: true },
+      { key: "survScore", label: "Endurance Score", fmt: (v) => barCell(v, 100, "#7c3aed", v.toFixed(1)), ascDefault: false },
+      { key: "t0_clear", label: "T0 Best Clear", fmt: (v) => v ? `${v.toFixed(2)} s` : '<span class="muted">&mdash;</span>', ascDefault: true },
+      { key: "t3_surv", label: "T3 Best Surv.", fmt: (v) => v ? `<strong>${v.toFixed(2)} s</strong>` : '<span class="muted">&mdash;</span>', ascDefault: false }
+    ]
+  },
+  T0: {
+    desc: "<strong>T0 &middot; Quasi-Static TwoRoom Calibration:</strong> Steer the blue dot through the central doorway to the green goal. Here <strong>Zoe (100%, 2.20 s)</strong> and <strong>Real OpenAI Skydive (75%, blazing 1.50 s in 2 clicks!)</strong> both pass cleanly — try sorting by <em>Best Clear Time</em> or <em>Fewest Clicks</em>!",
+    defaultSort: { key: "best_clear", asc: true },
+    presets: [
+      { label: "Fastest Clear (s)", key: "best_clear", asc: true },
+      { label: "Success Rate (%)", key: "sr", asc: false },
+      { label: "Control Rate (Hz)", key: "rate_hz", asc: false }
+    ],
+    cols: [
+      { key: "sr", label: "Success Rate", fmt: (v) => `<span class="${v >= 70 ? 'good' : 'bad'}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "best_clear", label: "Best Clear", fmt: (v) => v ? `<span class="good">${v.toFixed(2)} s</span>` : '<span class="muted">&mdash;</span>', ascDefault: true },
+      { key: "mean_clear", label: "Mean Clear", fmt: (v) => v ? `${v.toFixed(2)} s` : '<span class="muted">&mdash;</span>', ascDefault: true },
+      { key: "latency_ms", label: "Loop Latency", fmt: (v) => `${v.toLocaleString(undefined,{maximumFractionDigits:1})} ms`, ascDefault: true },
+      { key: "cmds", label: "Min Clicks/Cmds", fmt: (v) => v ? `<strong>${v}</strong>` : '<span class="muted">cont.</span>', ascDefault: true },
+      { key: "notes", label: "Highlight", fmt: (v) => `<span style="font-size:0.82rem;color:#475569;">${v}</span>`, sortable: false }
+    ]
+  },
+  T1a: {
+    desc: "<strong>T1a &middot; Real MuJoCo Pendulum-Swingup (dt = 20 ms):</strong> Pump energy and balance upright for &ge;1.0 s. Compare <em>Success Rate</em>, <em>Median Loop Latency</em>, and <em>Peak Burst Speed</em> (Zoe hits 68.4 ms / 14.6 Hz bursts!).",
+    defaultSort: { key: "sr", asc: false },
+    presets: [
+      { label: "Success Rate (%)", key: "sr", asc: false },
+      { label: "Median Latency (ms)", key: "latency_ms", asc: true },
+      { label: "Peak Burst (ms)", key: "peak_ms", asc: true }
+    ],
+    cols: [
+      { key: "sr", label: "Success Rate", fmt: (v) => `<span class="${v >= 25 ? 'good' : (v > 0 ? 'mid' : 'bad')}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "latency_ms", label: "Med. Latency", fmt: (v) => `${v.toLocaleString(undefined,{maximumFractionDigits:1})} ms`, ascDefault: true },
+      { key: "peak_ms", label: "Fastest / Peak", fmt: (v) => v !== null ? `<strong>${v.toFixed(1)} ms</strong>` : '<span class="muted">&mdash;</span>', ascDefault: true },
+      { key: "rate_hz", label: "Control Rate", fmt: (v) => `${v.toFixed(2)} Hz`, ascDefault: false },
+      { key: "notes", label: "Physics Note", fmt: (v) => `<span style="font-size:0.82rem;color:#475569;">${v}</span>`, sortable: false }
+    ]
+  },
+  T1b: {
+    desc: "<strong>T1b &middot; Real MuJoCo CartPole-Swingup (dt = 10 ms):</strong> Razor-sharp ~75 ms Bode/Nyquist delay cliff! Any controller with visual-motor delay &ge;100 ms (biological or cloud) hits 0%.",
+    defaultSort: { key: "sr", asc: false },
+    presets: [
+      { label: "Success Rate (%)", key: "sr", asc: false },
+      { label: "Median Latency (ms)", key: "latency_ms", asc: true },
+      { label: "Peak Burst (ms)", key: "peak_ms", asc: true }
+    ],
+    cols: [
+      { key: "sr", label: "Success Rate", fmt: (v) => `<span class="${v >= 25 ? 'good' : 'bad'}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "latency_ms", label: "Med. Latency", fmt: (v) => `${v.toLocaleString(undefined,{maximumFractionDigits:1})} ms`, ascDefault: true },
+      { key: "peak_ms", label: "Fastest / Peak", fmt: (v) => v !== null ? `<strong>${v.toFixed(1)} ms</strong>` : '<span class="muted">&mdash;</span>', ascDefault: true },
+      { key: "rate_hz", label: "Control Rate", fmt: (v) => `${v.toFixed(2)} Hz`, ascDefault: false },
+      { key: "notes", label: "Physics Note", fmt: (v) => `<span style="font-size:0.82rem;color:#475569;">${v}</span>`, sortable: false }
+    ]
+  },
+  T2: {
+    desc: "<strong>T2 &middot; Real MuJoCo Blind-CartPole (300 ms Camera Blackout, Oracle at 0 ms Latency!):</strong> Even at 0 ms, visual-only Oracle freezes during blackout and falls at <strong>0.78 s</strong> &mdash; while <strong>Zoe (1.36 s)</strong> and <strong>Real Skydive (1.36 s)</strong> survive past the blackout, and <strong>Ref. VAJP (84% / 90% mean)</strong> dominates matched <strong>Pure-BC (36%)</strong> via forward dynamics imagination!",
+    defaultSort: { key: "sr", asc: false },
+    presets: [
+      { label: "300ms Dark SR (%)", key: "sr", asc: false },
+      { label: "Best Survival (s)", key: "best_surv", asc: false },
+      { label: "Mean Survival (s)", key: "mean_surv", asc: false },
+      { label: "Lowest Crash Rate (%)", key: "crash", asc: true }
+    ],
+    cols: [
+      { key: "sr", label: "SR @300ms Dark", fmt: (v) => `<span class="${v >= 70 ? 'good' : (v > 0 ? 'mid' : 'bad')}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "crash", label: "Fall / Crash", fmt: (v) => `<span class="${v <= 20 ? 'good' : 'bad'}">${v.toFixed(1)}%</span>`, ascDefault: true },
+      { key: "best_surv", label: "Best Survival", fmt: (v) => barCell(v, 2.50, "#16a34a", `${v.toFixed(2)} s`), ascDefault: false },
+      { key: "mean_surv", label: "Mean Survival", fmt: (v) => `${v.toFixed(2)} s`, ascDefault: false },
+      { key: "fwd_wm", label: "Internal Fwd WM", fmt: (v) => `<strong>${v}</strong>`, sortable: false },
+      { key: "notes", label: "Highlight", fmt: (v) => `<span style="font-size:0.82rem;color:#475569;">${v}</span>`, sortable: false }
+    ]
+  },
+  T3: {
+    desc: "<strong>T3 &middot; Fragile High-Inertia Ice-Cliff Corridor (1 Contact = Fatal Crash):</strong> Try sorting by <em>Best Survival Endurance (s)</em>! <strong>Zoe's 2.54 s (7.1&times; single-trial mental braking adaptation)</strong> beats every single non-MPC &amp; delayed contender — outlasting Oracle Reactive 0 ms (0.92 s), Oracle MPC 200 ms (1.06 s), and Real Skydive (0.70 s)!",
+    defaultSort: { key: "best_surv", asc: false },
+    presets: [
+      { label: "Best Survival / Clear (s)", key: "best_surv", asc: false },
+      { label: "Safe Arrival SR (%)", key: "sr", asc: false },
+      { label: "Lowest Crash Rate (%)", key: "crash", asc: true },
+      { label: "Mean Survival (s)", key: "mean_surv", asc: false }
+    ],
+    cols: [
+      { key: "sr", label: "Safe Arrival SR", fmt: (v) => `<span class="${v >= 90 ? 'good' : 'bad'}">${v.toFixed(1)}%</span>`, ascDefault: false },
+      { key: "crash", label: "Fatal Crash", fmt: (v) => `<span class="${v === 0 ? 'good' : 'bad'}">${v.toFixed(1)}%</span>`, ascDefault: true },
+      { key: "best_surv", label: "Best Survival", fmt: (v) => barCell(v, 3.34, "#7c3aed", `${v.toFixed(2)} s`), ascDefault: false },
+      { key: "mean_surv", label: "Mean Survival", fmt: (v) => `${v.toFixed(2)} s`, ascDefault: false },
+      { key: "lookahead", label: "Lookahead Mechanism", fmt: (v) => `<strong>${v}</strong>`, sortable: false },
+      { key: "notes", label: "Highlight", fmt: (v) => `<span style="font-size:0.82rem;color:#475569;">${v}</span>`, sortable: false }
+    ]
+  }
+};
+
+function barCell(val, maxVal, color, text) {
+  const pct = Math.max(0, Math.min(100, (val / maxVal) * 100));
+  return `<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div></div><span><strong>${text}</strong></span></div>`;
+}
+
+function getRows() {
+  const showOracles = document.getElementById("showOracles").checked;
+  const rows = [];
+  for (const p of players) {
+    if (p.isOracle && !showOracles) continue;
+    if (currentTab === "overall") {
+      if (p.onlyTasks) continue;
+      rows.push({ player: p, data: computeOverallMetrics(p) });
+    } else {
+      if (p.onlyTasks && !p.onlyTasks.includes(currentTab)) continue;
+      if (!p[currentTab]) continue;
+      rows.push({ player: p, data: p[currentTab] });
+    }
+  }
+  rows.sort((a, b) => {
+    const va = a.data[sortKey];
+    const vb = b.data[sortKey];
+    const na = (va === null || va === undefined);
+    const nb = (vb === null || vb === undefined);
+    if (na && nb) return 0;
+    if (na) return 1;
+    if (nb) return -1;
+    return sortAsc ? (va - vb) : (vb - va);
+  });
+  return rows;
+}
+
+function render() {
+  const cfg = TAB_CONFIG[currentTab];
+  document.getElementById("tabDesc").innerHTML = cfg.desc;
+
+  // Presets
+  const pBar = document.getElementById("presetBar");
+  pBar.innerHTML = `<span style="font-weight:700;color:#475569;">Rank by:</span>` + cfg.presets.map((pr) => {
+    const isActive = (pr.key === sortKey && pr.asc === sortAsc);
+    return `<button class="preset-btn ${isActive ? 'active' : ''}" data-key="${pr.key}" data-asc="${pr.asc}">${pr.label}</button>`;
+  }).join("");
+  pBar.querySelectorAll(".preset-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      sortKey = b.dataset.key;
+      sortAsc = (b.dataset.asc === "true");
+      render();
+    });
+  });
+
+  // Table Head
+  const head = document.getElementById("tblHead");
+  head.innerHTML = `<tr>
+    <th style="width:52px;">Rank</th>
+    <th>Contender</th>
+    ${cfg.cols.map((c) => {
+      const sortable = c.sortable !== false;
+      const active = sortable && c.key === sortKey;
+      const arrow = active ? (sortAsc ? "▲" : "▼") : (sortable ? "⇅" : "");
+      return `<th class="${sortable ? 'sortable' : ''} ${active ? 'sort-active' : ''} ${c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead' ? 'num' : ''}" data-col="${c.key}">${c.label}${sortable ? `<span class="sort-arrow">${arrow}</span>` : ''}</th>`;
+    }).join("")}
+  </tr>`;
+  head.querySelectorAll("th.sortable").forEach((th) => {
+    th.addEventListener("click", () => {
+      const col = cfg.cols.find((c) => c.key === th.dataset.col);
+      if (sortKey === col.key) {
+        sortAsc = !sortAsc;
+      } else {
+        sortKey = col.key;
+        sortAsc = !!col.ascDefault;
+      }
+      render();
+    });
+  });
+
+  // Table Body
+  const rows = getRows();
+  const body = document.getElementById("tblBody");
+  body.innerHTML = rows.map((r, i) => {
+    const rk = i + 1;
+    const rkCls = rk === 1 ? "rank-1" : (rk === 2 ? "rank-2" : (rk === 3 ? "rank-3" : ""));
+    const p = r.player;
+    return `<tr class="${p.rowClass || ''}">
+      <td><span class="rank-badge ${rkCls}">#${rk}</span></td>
+      <td>
+        <div class="player-name">${p.name}<span class="tag ${p.tagClass}">${p.tag}</span></div>
+        <div class="player-sub">${p.sub}</div>
+      </td>
+      ${cfg.cols.map((c) => {
+        const align = (c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead') ? 'num' : '';
+        return `<td class="${align}">${c.fmt(r.data[c.key])}</td>`;
+      }).join("")}
+    </tr>`;
+  }).join("");
+}
+
+// Tab switching
+document.querySelectorAll("#tabs .tab").forEach((t) => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll("#tabs .tab").forEach((x) => x.classList.remove("active"));
+    t.classList.add("active");
+    currentTab = t.dataset.tab;
+    sortKey = TAB_CONFIG[currentTab].defaultSort.key;
+    sortAsc = TAB_CONFIG[currentTab].defaultSort.asc;
+    render();
+  });
+});
+document.getElementById("showOracles").addEventListener("change", render);
+
+// Client-side JSON Challenger Uploader (100% local, zero backend)
+function median(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+document.getElementById("jsonFile").addEventListener("change", (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const eps = Array.isArray(parsed) ? parsed : (parsed.episodes || []);
+      if (!eps.length) throw new Error("No episodes found in JSON.");
+      const humanEps = eps.filter((e) => !e.player || e.player === "human_baseline");
+      const useEps = humanEps.length ? humanEps : eps;
+      const name = (document.getElementById("challengerName").value || "You (Human)").trim();
+      const allDts = useEps.map((e) => e.median_cmd_interval_ms).filter((x) => typeof x === "number" && x > 0);
+      const medDt = median(allDts) || 200.0;
+      const byTask = (tk) => useEps.filter((e) => e.task_id === tk);
+      const mkTask = (tk) => {
+        const sub = byTask(tk);
+        if (!sub.length) return { sr: 0, crash: 0, best_clear: null, mean_clear: null, best_surv: 0, mean_surv: 0, latency_ms: medDt, peak_ms: medDt, rate_hz: +(1000 / medDt).toFixed(2), cmds: null, fwd_wm: "Human", lookahead: "Human", notes: "No episodes recorded yet" };
+        const succ = sub.filter((e) => e.success);
+        const crash = sub.filter((e) => e.crashed);
+        const dts = sub.map((e) => e.median_cmd_interval_ms).filter((x) => typeof x === "number" && x > 0);
+        const td = median(dts) || medDt;
+        const pk = dts.length ? Math.min(...dts) : td;
+        const durs = sub.map((e) => Number(e.t_sim_sec || 0));
+        const cDurs = succ.map((e) => Number(e.t_sim_sec || 0));
+        const cmds = sub.map((e) => Number(e.n_commands || 0)).filter((x) => x > 0);
+        return {
+          sr: +(100 * succ.length / sub.length).toFixed(1),
+          sr_mean_200_400: +(100 * succ.length / sub.length).toFixed(1),
+          crash: +(100 * crash.length / sub.length).toFixed(1),
+          best_clear: cDurs.length ? Math.min(...cDurs) : null,
+          mean_clear: cDurs.length ? +(cDurs.reduce((a, b) => a + b, 0) / cDurs.length).toFixed(2) : null,
+          best_surv: Math.max(...durs),
+          mean_surv: +(durs.reduce((a, b) => a + b, 0) / durs.length).toFixed(2),
+          latency_ms: +td.toFixed(1),
+          peak_ms: +pk.toFixed(1),
+          rate_hz: +(1000 / td).toFixed(2),
+          cmds: cmds.length ? Math.min(...cmds) : null,
+          fwd_wm: "Human",
+          lookahead: "Human",
+          notes: `${succ.length}/${sub.length} live episodes loaded from JSON`
+        };
+      };
+      const custom = {
+        id: "custom_user",
+        name,
+        sub: `Local Browser JSON Preview · ${useEps.length} episodes loaded`,
+        tag: "YOU",
+        tagClass: "tag-you",
+        rowClass: "row-you",
+        isOracle: false,
+        overall: { latency_ms: +medDt.toFixed(1), rate_hz: +(1000 / medDt).toFixed(2), episodes: useEps.length },
+        T0: mkTask("T0"), T1a: mkTask("T1a"), T1b: mkTask("T1b"), T2: mkTask("T2"), T3: mkTask("T3")
+      };
+      players = BASE_PLAYERS.concat([custom]);
+      document.getElementById("uploadStatus").textContent = `Loaded ${useEps.length} episodes for "${name}" — ranked live across Overall & all 5 game tabs!`;
+      render();
+    } catch (err) {
+      document.getElementById("uploadStatus").style.color = "#b91c1c";
+      document.getElementById("uploadStatus").textContent = "Failed to parse JSON: " + err.message;
+    }
+  };
+  reader.readAsText(file);
+});
+
+render();
+</script>
+</body>
+</html>
