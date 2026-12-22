@@ -141,8 +141,187 @@
     </ol>
   </div>
 
-  <!-- RANK LEADERBOARD PREVIEW -->
-  <h2 id="rank">🏆 Overall Real-Time Rank Leaderboard</h2>
+  <!-- SECTION 1 (TOP!): THE 4 CORE BENCHMARK TASKS (ORACLE VS. 1.9M EDGE WORLD MODEL) -->
+  <h2 id="tasks">1. The Benchmark Tasks (Exact-State Oracle vs. 1.9M Edge World Model)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <h3>T0 &middot; Quasi-Static TwoRoom</h3>
+        <span class="tag">Axis 0 &middot; Fairness Calibration</span>
+      </div>
+      <img class="gif" src="assets/gifs/T0_tworoom_calibration.gif" alt="T0 TwoRoom Calibration GIF" />
+      <div class="metric-strip">
+        <span class="pill good">Oracle 200ms: 100%</span>
+        <span class="pill good">Human: 100%</span>
+        <span class="pill">Skydive: 75%</span>
+        <span class="pill good">Ref. VAJP: 86%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>T1b &middot; MuJoCo CartPole-Swingup</h3>
+        <span class="tag wall">Axis 1 &middot; ~75 ms Bode Latency Wall</span>
+      </div>
+      <img class="gif" src="assets/gifs/T1b_cartpole_skydive100ms_vs_vajp.gif" alt="T1b CartPole Swingup GIF" />
+      <div class="metric-strip">
+        <span class="pill">Oracle 0&ndash;40ms: 100%</span>
+        <span class="pill bad">Oracle &ge;100ms: 0%</span>
+        <span class="pill good">Ref. VAJP: 42%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>T2 &middot; Blind-CartPole (0 ms Latency!)</h3>
+        <span class="tag wall">Axis 2 &middot; Visual Blackout Wall</span>
+      </div>
+      <img class="gif" src="assets/gifs/T2_blind_cartpole_300ms_vs_vajp.gif" alt="T2 Blind CartPole Blackout GIF" />
+      <div class="metric-strip">
+        <span class="pill bad">Oracle 0ms: 0%</span>
+        <span class="pill">Pure-BC: 30&ndash;38%</span>
+        <span class="pill good">Ref. VAJP: 84&ndash;98%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>T3 &middot; Fragile Ice-Cliff (0 ms Latency!)</h3>
+        <span class="tag wall">Axis 3 &middot; Irreversible Safety Preplay Wall</span>
+      </div>
+      <img class="gif" src="assets/gifs/T3_icecliff_skydive_vs_vajp.gif" alt="T3 Ice-Cliff Safety Wall GIF" />
+      <div class="metric-strip">
+        <span class="pill bad">Oracle React 0ms / MPC 200ms: 0%</span>
+        <span class="pill good">Ref. VAJP + 2ms Preplay: 100% (0% Crash)</span>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <div class="card-header">
+        <h3>T1a &middot; MuJoCo Pendulum-Swingup (Auxiliary Axis 1a Latency Wall)</h3>
+        <span class="tag wall">Latency Wall</span>
+      </div>
+      <img class="gif" style="max-width:520px;" src="assets/gifs/T1a_pendulum_skydive200ms_vs_vajp.gif" alt="T1a Pendulum Swingup GIF" />
+      <div class="metric-strip">
+        <span class="pill">Oracle 0ms: 100%</span>
+        <span class="pill bad">Oracle 200ms: 8%</span>
+        <span class="pill good">Ref. VAJP: 30%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: TIME-FROZEN COUNTERFACTUAL -->
+  <h2 id="turnbased">2. Turn-Based Mode (0 ms Delay): Counterfactual Control (57 Episodes)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <h3>R1b CartPole &middot; Grounding Cliff</h3>
+        <span class="tag wall">+Numbers: 100% &rarr; Pixels: 0%</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/turnbased_R1b_skydive_state_vs_visual.gif" alt="Turn-Based R1b Real Skydive With Numbers vs Pure Pixels" />
+      <p class="desc">
+        <strong>Left:</strong> With numbers, Skydive invents 4/8/10-click action chunking (<strong>100%</strong>). <strong>Right:</strong> Pure pixels drops to <strong>0%</strong>.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>R2 Blackout &amp; R3 Ice-Cliff (Turn-Based, 0 ms Delay)</h3>
+        <span class="tag">~2 s Think / 0.1 s Step</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/turnbased_R2_R3_counterfactual.gif" alt="Turn-Based R2 and R3 Counterfactual GIF" />
+      <p class="desc">
+        Skydive clears <code>R2</code> (+State) and <code>R3</code> (w/ velocity arrow); without numbers, <code>gpt-6.2-sol</code> crashes <strong>0/3</strong> on <code>R2</code>.
+      </p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Task (Identical Physics)</th>
+        <th class="num">1&times; Real-Time (Skydive)</th>
+        <th class="num">Turn-Based (0 ms Delay) &middot; Pure Visual</th>
+        <th class="num">Turn-Based (0 ms Delay) &middot; Visual + State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>T1b / R1b</code></strong> CartPole-Swingup</td>
+        <td class="num fail">0.0% (0/3)</td>
+        <td class="num fail">Skydive: 0.0% (0/2)</td>
+        <td class="num win">Skydive: 100.0% (2/2)</td>
+      </tr>
+      <tr>
+        <td><strong><code>T2 / R2</code></strong> Blind-CartPole (300ms)</td>
+        <td class="num fail">0.0% (0/3)</td>
+        <td class="num fail">Skydive: 33% · <code>6.2-sol</code>: 0% · <code>Qwen-8B</code>: 0%</td>
+        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
+      </tr>
+      <tr>
+        <td><strong><code>T3 / R3</code></strong> Ice-Cliff Braking</td>
+        <td class="num fail">0.0% (0/3)</td>
+        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
+        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout fair">
+    <strong>Notable Behavior:</strong> In unrestricted visual-only runs, Real Skydive spotted our UI dropdown and <strong>autonomously switched itself into Exact Physics Numbers</strong> before solving <code>R2</code> and <code>R3</code>.
+  </div>
+
+  <!-- SECTION 3: LIVE 1x REAL-TIME RECORDINGS -->
+  <h2 id="live-gifs">3. Press PLAY (1&times; Real Time): Real OpenAI Skydive vs. Human Baseline</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T3 &middot; Ice-Cliff</h3>
+        <span class="tag wall">Skydive 0.70 s Crash &middot; Human 2.54 s</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T3_skydive_vs_human.gif" alt="Live T3 Real Skydive vs Human" />
+      <p class="desc">Skydive crashes on curve 1 after 1 click; Human adapts 7.1&times; to reach ridge 2.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T2 &middot; Blind-CartPole (300ms Dark)</h3>
+        <span class="tag wall">Skydive 0/3 &middot; Human 0/4</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T2_skydive_vs_human.gif" alt="Live T2 Real Skydive vs Human" />
+      <p class="desc">Live red <code>CAMERA BLACKOUT!</code> window followed by crash at 1.36 s.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T1b &middot; MuJoCo CartPole</h3>
+        <span class="tag wall">Skydive 5 cmds &middot; Human 46 cmds</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T1b_skydive_vs_human.gif" alt="Live T1b Real Skydive vs Human" />
+      <p class="desc">Both hit the ~75 ms Bode stability wall (0% SR).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T1a &middot; MuJoCo Pendulum</h3>
+        <span class="tag wall">Skydive 0/5 &middot; Human 0/3</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T1a_skydive_vs_human.gif" alt="Live T1a Real Skydive vs Human" />
+      <p class="desc">Skydive averages 1.57 s/cmd; Human hits 68 ms bursts yet ~200 ms eye-hand lag blocks balance.</p>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <div class="card-header">
+        <h3>Live T0 &middot; Quasi-Static Calibration</h3>
+        <span class="tag">Skydive 6/8 (25% Timeout) &middot; Human 1/1 (2.20 s)</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T0_skydive_vs_human.gif" alt="Live T0 Real Skydive Failed vs Pass vs Human" />
+      <p class="desc">Even on the easiest task, 3.5&ndash;4.0 s cloud pauses cause Skydive to jam into the divider wall and time out 25% of the time.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: RANK LEADERBOARD PREVIEW -->
+  <h2 id="rank">4. 🏆 Overall Real-Time Rank Leaderboard</h2>
   <table>
     <thead>
       <tr>
@@ -207,191 +386,12 @@
     &rarr; <a href="leaderboard.html"><strong>Open Full Interactive Leaderboard (All 5 Per-Game Rankings, Column Sorting &amp; Live JSON Upload)</strong></a>
   </p>
 
-  <!-- ACT 1: TIME-FROZEN COUNTERFACTUAL -->
-  <h2 id="turnbased">1. Turn-Based Mode (0 ms Delay): Counterfactual Control (57 Episodes)</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-header">
-        <h3>R1b CartPole &middot; Grounding Cliff</h3>
-        <span class="tag wall">+Numbers: 100% &rarr; Pixels: 0%</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/turnbased_R1b_skydive_state_vs_visual.gif" alt="Turn-Based R1b Real Skydive With Numbers vs Pure Pixels" />
-      <p class="desc">
-        <strong>Left:</strong> With numbers, Skydive invents 4/8/10-click action chunking (<strong>100%</strong>). <strong>Right:</strong> Pure pixels drops to <strong>0%</strong>.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>R2 Blackout &amp; R3 Ice-Cliff (Turn-Based, 0 ms Delay)</h3>
-        <span class="tag">~2 s Think / 0.1 s Step</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/turnbased_R2_R3_counterfactual.gif" alt="Turn-Based R2 and R3 Counterfactual GIF" />
-      <p class="desc">
-        Skydive clears <code>R2</code> (+State) and <code>R3</code> (w/ velocity arrow); without numbers, <code>gpt-6.2-sol</code> crashes <strong>0/3</strong> on <code>R2</code>.
-      </p>
-    </div>
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Task (Identical Physics)</th>
-        <th class="num">1&times; Real-Time (Skydive)</th>
-        <th class="num">Turn-Based (0 ms Delay) &middot; Pure Visual</th>
-        <th class="num">Turn-Based (0 ms Delay) &middot; Visual + State</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong><code>T1b / R1b</code></strong> CartPole-Swingup</td>
-        <td class="num fail">0.0% (0/3)</td>
-        <td class="num fail">Skydive: 0.0% (0/2)</td>
-        <td class="num win">Skydive: 100.0% (2/2)</td>
-      </tr>
-      <tr>
-        <td><strong><code>T2 / R2</code></strong> Blind-CartPole (300ms)</td>
-        <td class="num fail">0.0% (0/3)</td>
-        <td class="num fail">Skydive: 33% · <code>6.2-sol</code>: 0% · <code>Qwen-8B</code>: 0%</td>
-        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
-      </tr>
-      <tr>
-        <td><strong><code>T3 / R3</code></strong> Ice-Cliff Braking</td>
-        <td class="num fail">0.0% (0/3)</td>
-        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
-        <td class="num win">Skydive / <code>6.2-sol</code>: 100% · <span class="fail"><code>Qwen-8B</code>: 0%</span></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="callout fair">
-    <strong>Notable Behavior:</strong> In unrestricted visual-only runs, Real Skydive spotted our UI dropdown and <strong>autonomously switched itself into Exact Physics Numbers</strong> before solving <code>R2</code> and <code>R3</code>.
-  </div>
-
-  <!-- ACT 2: LIVE 1x REAL-TIME RECORDINGS -->
-  <h2 id="live-gifs">2. Press PLAY (1&times; Real Time): Real OpenAI Skydive vs. Human Baseline</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-header">
-        <h3>Live T3 &middot; Ice-Cliff</h3>
-        <span class="tag wall">Skydive 0.70 s Crash &middot; Human 2.54 s</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/live_T3_skydive_vs_human.gif" alt="Live T3 Real Skydive vs Human" />
-      <p class="desc">Skydive crashes on curve 1 after 1 click; Human adapts 7.1&times; to reach ridge 2.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>Live T2 &middot; Blind-CartPole (300ms Dark)</h3>
-        <span class="tag wall">Skydive 0/3 &middot; Human 0/4</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/live_T2_skydive_vs_human.gif" alt="Live T2 Real Skydive vs Human" />
-      <p class="desc">Live red <code>CAMERA BLACKOUT!</code> window followed by crash at 1.36 s.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>Live T1b &middot; MuJoCo CartPole</h3>
-        <span class="tag wall">Skydive 5 cmds &middot; Human 46 cmds</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/live_T1b_skydive_vs_human.gif" alt="Live T1b Real Skydive vs Human" />
-      <p class="desc">Both hit the ~75 ms Bode stability wall (0% SR).</p>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>Live T1a &middot; MuJoCo Pendulum</h3>
-        <span class="tag wall">Skydive 0/5 &middot; Human 0/3</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/live_T1a_skydive_vs_human.gif" alt="Live T1a Real Skydive vs Human" />
-      <p class="desc">Skydive averages 1.57 s/cmd; Human hits 68 ms bursts yet ~200 ms eye-hand lag blocks balance.</p>
-    </div>
-
-    <div class="card" style="grid-column: 1 / -1;">
-      <div class="card-header">
-        <h3>Live T0 &middot; Quasi-Static Calibration</h3>
-        <span class="tag">Skydive 6/8 (25% Timeout) &middot; Human 1/1 (2.20 s)</span>
-      </div>
-      <img class="gif" src="assets/live_gifs/live_T0_skydive_vs_human.gif" alt="Live T0 Real Skydive Failed vs Pass vs Human" />
-      <p class="desc">Even on the easiest task, 3.5&ndash;4.0 s cloud pauses cause Skydive to jam into the divider wall and time out 25% of the time.</p>
-    </div>
-  </div>
-
-  <!-- ACT 3: EXACT-STATE ORACLES VS. LOCAL EDGE WORLD MODEL -->
-  <h2 id="tasks">3. Exact-State Oracles vs. 1.9M Edge World Model (50 Seeds)</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-header">
-        <h3>T3 &middot; Ice-Cliff (0 ms Latency!)</h3>
-        <span class="tag wall">Safety Preplay Wall</span>
-      </div>
-      <img class="gif" src="assets/gifs/T3_icecliff_skydive_vs_vajp.gif" alt="T3 Ice-Cliff Safety Wall GIF" />
-      <div class="metric-strip">
-        <span class="pill bad">Oracle React 0ms / MPC 200ms: 0%</span>
-        <span class="pill good">Ref. VAJP + 2ms Preplay: 100% (0% Crash)</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>T2 &middot; Blind-CartPole (0 ms Latency!)</h3>
-        <span class="tag wall">Visual Blackout Wall</span>
-      </div>
-      <img class="gif" src="assets/gifs/T2_blind_cartpole_300ms_vs_vajp.gif" alt="T2 Blind CartPole Blackout GIF" />
-      <div class="metric-strip">
-        <span class="pill bad">Oracle 0ms: 0%</span>
-        <span class="pill">Pure-BC: 30&ndash;38%</span>
-        <span class="pill good">Ref. VAJP: 84&ndash;98%</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>T1b &middot; MuJoCo CartPole</h3>
-        <span class="tag wall">~75 ms Bode Wall</span>
-      </div>
-      <img class="gif" src="assets/gifs/T1b_cartpole_skydive100ms_vs_vajp.gif" alt="T1b CartPole Swingup GIF" />
-      <div class="metric-strip">
-        <span class="pill">Oracle 0&ndash;40ms: 100%</span>
-        <span class="pill bad">Oracle &ge;100ms: 0%</span>
-        <span class="pill good">Ref. VAJP: 42%</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3>T1a &middot; MuJoCo Pendulum</h3>
-        <span class="tag wall">Latency Wall</span>
-      </div>
-      <img class="gif" src="assets/gifs/T1a_pendulum_skydive200ms_vs_vajp.gif" alt="T1a Pendulum Swingup GIF" />
-      <div class="metric-strip">
-        <span class="pill">Oracle 0ms: 100%</span>
-        <span class="pill bad">Oracle 200ms: 8%</span>
-        <span class="pill good">Ref. VAJP: 30%</span>
-      </div>
-    </div>
-
-    <div class="card" style="grid-column: 1 / -1;">
-      <div class="card-header">
-        <h3>T0 &middot; Quasi-Static TwoRoom</h3>
-        <span class="tag">Fairness Calibration</span>
-      </div>
-      <img class="gif" style="max-width:520px;" src="assets/gifs/T0_tworoom_calibration.gif" alt="T0 TwoRoom Calibration GIF" />
-      <div class="metric-strip">
-        <span class="pill good">Oracle 200ms: 100%</span>
-        <span class="pill good">Human: 100%</span>
-        <span class="pill">Skydive: 75%</span>
-        <span class="pill good">Ref. VAJP: 86%</span>
-      </div>
-    </div>
-  </div>
-
   <!-- DIAGNOSTIC CURVES -->
-  <h2 id="curves">4. Full Phase-Transition Sweeps (50 Seeds + 34 Live Trials)</h2>
+  <h2 id="curves">5. Full Phase-Transition Sweeps (50 Seeds + 34 Live Trials)</h2>
   <img class="hero-img" src="assets/fig_physwall_hero.png" alt="PhysWall-Bench 3-Panel Diagnostic Curves" />
 
   <!-- QUICKSTART -->
-  <h2 id="playground">5. Quickstart (Pure CPU — macOS / Windows / Linux)</h2>
+  <h2 id="playground">6. Quickstart (Pure CPU — macOS / Windows / Linux)</h2>
   <pre><code>pip install -r requirements.txt
 python -m physwall_bench.eval_oracle_skydive --episodes 50   # Reproduce Oracle curves (<60s)
 python -m physwall_bench.web_playground                      # Launch live browser playground (localhost:8090)</code></pre>
