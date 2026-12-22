@@ -65,6 +65,21 @@
       border-left-color: #d97706;
       color: #451a03;
     }
+    .callout.thesis {
+      padding: 22px 26px;
+      font-size: 1.12rem;
+      line-height: 1.68;
+    }
+    .callout.thesis .thesis-lead {
+      display: block;
+      font-size: 1.26rem;
+      line-height: 1.42;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .callout.thesis ol { margin: 10px 0 0; padding-left: 24px; }
+    .callout.thesis li { margin-bottom: 9px; }
+    .callout.thesis li:last-child { margin-bottom: 0; }
     .callout strong { color: var(--ink); }
     .callout ol { margin: 8px 0 0; padding-left: 20px; }
     .callout li { margin-bottom: 4px; }
@@ -132,8 +147,8 @@
 
   <!-- CORE CONCLUSION (ZERO NUMBER CLUTTER!) -->
   <h2 id="thesis">Core Conclusion</h2>
-  <div class="callout">
-    <strong>Frontier LLMs already possess slow System-2 physics &mdash; yet still fail real-time physics without a fast local world model.</strong>
+  <div class="callout thesis">
+    <strong class="thesis-lead">Frontier LLMs already possess slow System-2 physics &mdash; yet still fail real-time physics without a fast local world model.</strong>
     <ol>
       <li><strong>Offline System-2 Physics Works:</strong> Pause time and provide exact state &rarr; frontier GPT-6 models solve swing-up, blackout balance, and icy braking (even inventing multi-step action chunking).</li>
       <li><strong>Pure Pixels Break Velocity Grounding:</strong> Remove exact numbers while keeping time paused &rarr; accuracy plunges sharply on dynamic visual tasks.</li>
