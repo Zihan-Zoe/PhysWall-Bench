@@ -452,6 +452,66 @@
     Meanwhile, on <code>T3</code> Ice-Cliff, human survival time jumped <strong>7&times; in a single trial</strong> (<code>0.36 s &rarr; 2.54 s</code>, 127 steps) as soon as the human brain internalized icy inertia and began braking ahead of the turn &mdash; vividly illustrating why both high-frequency local control and forward mental preplay are universal physical requirements.
   </div>
 
+  <!-- SECTION 3.5: ESPORTS-STYLE ARCADE LEADERBOARD (HUMAN VS SKYDIVE VS VAJP) -->
+  <h2 id="arcade">2.5 PhysWall Arcade Leaderboard &mdash; Human vs. Cloud VLM vs. Local World Model</h2>
+  <p>
+    Compare reaction speed, control frequency, clear times, and survival stats side by side like an esports reaction benchmark &mdash; and <strong>challenge the leaderboard yourself</strong> using our <code>&lt;1 ms</code> browser playground!
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank &amp; Contender</th>
+        <th>Control Loop Latency</th>
+        <th>Effective Control Rate</th>
+        <th class="num">T0 Best Clear</th>
+        <th class="num">T1a / T1b Clear</th>
+        <th class="num">T2 (300ms Dark)</th>
+        <th class="num">T3 Ice-Cliff (Best / SR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>#1 &middot; <code>Ref. VAJP</code> (1.9M Edge WM)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Pixels only &middot; Frozen DINOv2 + Local Dynamics</span></td>
+        <td class="win">3.6 ms model<br/><span style="font-weight:400;color:#475569;">(11.5 ms pixel-to-action)</span></td>
+        <td class="win">~87 Hz</td>
+        <td class="num win">1.15 s (86%)</td>
+        <td class="num win">30% / 42%</td>
+        <td class="num win">84% (98% @200ms)</td>
+        <td class="num win">3.06 s / 100% (0% crash)</td>
+      </tr>
+      <tr>
+        <td><strong>#2 &middot; <code>Human Baseline</code> (Zero-Shot)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Biological eye-hand loop &middot; &lt;1 ms Browser UI</span></td>
+        <td><strong>68&ndash;213 ms</strong> input<br/><span style="color:#475569;">(~180&ndash;250 ms eye-hand)</span></td>
+        <td>~5&ndash;15 Hz</td>
+        <td class="num win">2.20 s (1/1)</td>
+        <td class="num fail">0% / 0%</td>
+        <td class="num pending">Pending trial</td>
+        <td class="num">Best 2.54 s (0/2)*</td>
+      </tr>
+      <tr>
+        <td><strong>#3 &middot; <code>Real OpenAI Skydive</code></strong><br/><span style="font-size:0.78rem;color:#64748b;">Live ChatGPT Desktop streaming agent</span></td>
+        <td class="fail">1,392&ndash;2,902 ms<br/><span style="font-weight:400;color:#475569;">(measured live cmd_dt)</span></td>
+        <td class="fail">~0.34&ndash;0.72 Hz</td>
+        <td class="num win">5.25 s (1/2)</td>
+        <td class="num pending">Live run pending</td>
+        <td class="num pending">Live run pending</td>
+        <td class="num pending">Live run pending</td>
+      </tr>
+      <tr>
+        <td><strong>Ref &middot; <code>Oracle-Skydive</code> (200 ms Ceiling)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Idealized exact-state cloud bound (5&ndash;10&times; faster than live)</span></td>
+        <td>200.0 ms fixed<br/><span style="color:#475569;">(0 ms on T2/T3 Reactive)</span></td>
+        <td>5.0 Hz</td>
+        <td class="num win">1.20 s (100%)</td>
+        <td class="num fail">8% / 0%</td>
+        <td class="num fail">0% (@0 ms lat!)</td>
+        <td class="num fail">0.88 s / 0% (100% crash)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.84rem;color:#475569;margin-top:-12px;">
+    * <strong>Want to put your Human Esports score on the leaderboard?</strong> Run <code>python -m physwall_bench.web_playground</code>, toggle <strong>Operator: Human Baseline</strong>, play <code>T0</code>&ndash;<code>T3</code>, click <strong>Export JSON Log</strong>, and submit your verified JSON scorecard (plus auto-recorded GIFs in <code>live_recordings/</code>) via a GitHub Issue or PR!
+  </p>
+
   <!-- SECTION 4: EXPERIMENTAL CONFIGURATIONS & FAIRNESS DISCLOSURE -->
   <h2 id="fairness">3. Experimental Configurations, Pretraining Disclosure &amp; Fairness Analysis</h2>
   <table>
