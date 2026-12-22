@@ -32,7 +32,7 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 36px 22px 80px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 36px 22px 80px; }
 
     header { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
     h1 { font-size: 2.15rem; margin: 0 0 8px; letter-spacing: -0.02em; }
@@ -103,23 +103,33 @@
       padding: 10px 14px; border-radius: 7px;
     }
 
-    /* Sortable Leaderboard Table */
+    /* Sortable Leaderboard Table (Synced Top + Bottom Horizontal Scrollbars) */
+    .top-scroll {
+      overflow-x: auto; overflow-y: hidden; height: 14px; margin-bottom: 4px;
+      border-radius: 6px;
+    }
+    .top-scroll > div { height: 1px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th {
-      background: #f1f5f9; color: var(--ink); font-weight: 700; white-space: nowrap;
+      background: #f1f5f9; color: var(--ink); font-weight: 700;
+      white-space: normal; line-height: 1.25; font-size: 0.81rem;
       user-select: none;
     }
+    th.col-rank, td.col-rank { width: 46px; text-align: center; padding-left: 10px; padding-right: 6px; }
+    th.col-contender, td.col-contender { min-width: 290px; width: 32%; padding-right: 14px; }
+    th.col-notes, td.col-notes { min-width: 200px; }
     th.sortable { cursor: pointer; }
     th.sortable:hover { background: #e2e8f0; }
     th.sort-active { background: #dbeafe; color: #1e3a8a; }
-    .sort-arrow { font-size: 0.75rem; margin-left: 4px; opacity: 0.7; }
+    .sort-arrow { font-size: 0.72rem; margin-left: 3px; opacity: 0.7; }
     tr:last-child td { border-bottom: none; }
     tr.row-human { background: #faf5ff; }
     tr.row-you { background: #ecfdf5; }
     tr.row-oracle { background: #f8fafc; }
-    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th.num { text-align: right; max-width: 96px; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 1%; }
 
     .rank-badge {
       display: inline-flex; align-items: center; justify-content: center;
@@ -143,8 +153,8 @@
     .tag-ablation { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .tag-you { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
 
-    .bar-wrap { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; min-width: 112px; }
-    .bar-bg { width: 64px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-wrap { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; min-width: 78px; }
+    .bar-bg { width: 40px; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
     .good { color: var(--green); font-weight: 700; }
     .bad { color: var(--red); font-weight: 700; }
@@ -242,9 +252,10 @@
 
   <div class="tab-desc" id="tabDesc"></div>
 
-  <!-- DYNAMIC SORTABLE TABLE -->
-  <div class="table-wrap">
-    <table>
+  <!-- DYNAMIC SORTABLE TABLE (TOP + BOTTOM SYNCED SCROLLBARS) -->
+  <div class="top-scroll" id="topScroll" aria-hidden="true"><div id="topScrollInner"></div></div>
+  <div class="table-wrap" id="tableWrap">
+    <table id="lbTable">
       <thead id="tblHead"></thead>
       <tbody id="tblBody"></tbody>
     </table>
@@ -595,13 +606,15 @@ function render() {
   // Table Head
   const head = document.getElementById("tblHead");
   head.innerHTML = `<tr>
-    <th style="width:52px;">Rank</th>
-    <th>Contender</th>
+    <th class="col-rank">Rank</th>
+    <th class="col-contender">Contender</th>
     ${cfg.cols.map((c) => {
       const sortable = c.sortable !== false;
       const active = sortable && c.key === sortKey;
       const arrow = active ? (sortAsc ? "▲" : "▼") : (sortable ? "⇅" : "");
-      return `<th class="${sortable ? 'sortable' : ''} ${active ? 'sort-active' : ''} ${c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead' ? 'num' : ''}" data-col="${c.key}">${c.label}${sortable ? `<span class="sort-arrow">${arrow}</span>` : ''}</th>`;
+      const isNum = c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead';
+      const extraCls = c.key === 'notes' ? 'col-notes' : (isNum ? 'num' : '');
+      return `<th class="${sortable ? 'sortable' : ''} ${active ? 'sort-active' : ''} ${extraCls}" data-col="${c.key}">${c.label}${sortable ? `<span class="sort-arrow">${arrow}</span>` : ''}</th>`;
     }).join("")}
   </tr>`;
   head.querySelectorAll("th.sortable").forEach((th) => {
@@ -625,14 +638,15 @@ function render() {
     const rkCls = rk === 1 ? "rank-1" : (rk === 2 ? "rank-2" : (rk === 3 ? "rank-3" : ""));
     const p = r.player;
     return `<tr class="${p.rowClass || ''}">
-      <td><span class="rank-badge ${rkCls}">#${rk}</span></td>
-      <td>
+      <td class="col-rank"><span class="rank-badge ${rkCls}">#${rk}</span></td>
+      <td class="col-contender">
         <div class="player-name">${p.name}<span class="tag ${p.tagClass}">${p.tag}</span></div>
         <div class="player-sub">${p.sub}</div>
       </td>
       ${cfg.cols.map((c) => {
-        const align = (c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead') ? 'num' : '';
-        return `<td class="${align}">${c.fmt(r.data[c.key])}</td>`;
+        const isNum = c.key !== 'notes' && c.key !== 'fwd_wm' && c.key !== 'lookahead';
+        const cls = c.key === 'notes' ? 'col-notes' : (isNum ? 'num' : '');
+        return `<td class="${cls}">${c.fmt(r.data[c.key])}</td>`;
       }).join("")}
     </tr>`;
   }).join("");
@@ -647,7 +661,35 @@ function render() {
   } else {
     clipBox.style.display = "none";
   }
+  syncTopScrollWidth();
 }
+
+// Synced Top + Bottom Horizontal Scrollbars
+const topScrollEl = document.getElementById("topScroll");
+const topScrollInner = document.getElementById("topScrollInner");
+const tableWrapEl = document.getElementById("tableWrap");
+const lbTableEl = document.getElementById("lbTable");
+let scrollSyncLock = false;
+
+function syncTopScrollWidth() {
+  if (!lbTableEl || !topScrollEl || !tableWrapEl) return;
+  const sw = lbTableEl.scrollWidth;
+  topScrollInner.style.width = sw + "px";
+  topScrollEl.style.display = (sw > tableWrapEl.clientWidth + 2) ? "block" : "none";
+}
+topScrollEl.addEventListener("scroll", () => {
+  if (scrollSyncLock) return;
+  scrollSyncLock = true;
+  tableWrapEl.scrollLeft = topScrollEl.scrollLeft;
+  scrollSyncLock = false;
+});
+tableWrapEl.addEventListener("scroll", () => {
+  if (scrollSyncLock) return;
+  scrollSyncLock = true;
+  topScrollEl.scrollLeft = tableWrapEl.scrollLeft;
+  scrollSyncLock = false;
+});
+window.addEventListener("resize", syncTopScrollWidth);
 
 // Tab switching
 document.querySelectorAll("#tabs .tab").forEach((t) => {
