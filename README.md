@@ -14,13 +14,13 @@
 >
 > 1. **Offline System-2 Physics Works:** Pause time and provide exact state → frontier GPT-6 models solve swing-up, blackout balance, and icy braking (even inventing multi-step action chunking).
 > 2. **Pure Pixels Break Velocity Grounding:** Remove exact numbers while keeping time paused → accuracy plunges on dynamic visual tasks.
-> 3. **Real-Time Physics Never Presses Pause:** At `1×` speed, slow cloud reasoning and reactive visual servoing both collapse — making **fast edge-local internal dynamics & forward lookahead** physically indispensable.
+> 3. **Real-Time Physics Never Presses Pause:** In **real time**, slow cloud reasoning and reactive visual servoing both collapse — making **fast edge-local internal dynamics & forward lookahead** physically indispensable.
 
 🌐 **Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Interactive Rank Leaderboard (Overall & 5 Games):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Report:** [`docs/report.html`](docs/report.html)
 
 ---
 
-## 1. Turn-Based Mode (`0 ms` Delay): Counterfactual Control (57 Episodes)
+## 1. Turn-Based Mode (Paused): Counterfactual Control (57 Episodes)
 
 Same physics, **paused between every move**.
 
@@ -30,7 +30,7 @@ Same physics, **paused between every move**.
 ### `R2` Blackout & `R3` Ice-Cliff · Skydive `R2` (+State `100%`) | `gpt-6.2-sol R2` (Pixels `0%`) | Skydive `R3` (Pixels `100%`)
 ![Turn-Based R2 and R3 Counterfactual](results/live_gifs/turnbased_R2_R3_counterfactual.gif)
 
-| Task | `1×` Real-Time (Skydive) | Turn-Based (`0 ms` Delay) · Pure Visual | Turn-Based (`0 ms` Delay) · Visual + State |
+| Task | Real-Time (Skydive) | Turn-Based (Paused) · Pure Visual | Turn-Based (Paused) · Visual + State |
 |---|---:|---:|---:|
 | **`T1b / R1b`** CartPole-Swingup | `0.0%` (`0/3`) | Skydive: **`0.0%`** (`0/2`) | Skydive: **`100.0%`** (`2/2`) |
 | **`T2 / R2`** Blind-CartPole (`300 ms`) | `0.0%` (`0/3`) | Skydive: `33%` · `gpt-6.2-sol`: **`0%`** · `Qwen-8B`: `0%` | Skydive / `gpt-6.2-sol`: **`100%`** · `Qwen-8B`: `0%` |
@@ -40,7 +40,7 @@ Same physics, **paused between every move**.
 
 ---
 
-## 2. Press PLAY (`1×` Real Time): Real OpenAI Skydive vs. Human Baseline
+## 2. Press PLAY (Real-Time): Real OpenAI Skydive vs. Human Baseline
 
 ### `T3` Ice-Cliff · Real Skydive (`0.70 s` Crash) vs. Human (`2.54 s`, `7.1×` Adaptation)
 ![Live T3 Real Skydive vs Human](results/live_gifs/live_T3_skydive_vs_human.gif)
