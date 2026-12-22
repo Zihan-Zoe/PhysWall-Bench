@@ -42,21 +42,21 @@ Left = **`Oracle-Skydive`** (exact simulator state + analytical optimal controll
 
 ---
 
-## Live Desktop Recordings: Real OpenAI Skydive (22 Eps) vs. Zoe (Human, 12 Eps)
+## Live Desktop Recordings: Real OpenAI Skydive (22 Eps) vs. Human Baseline (12 Eps)
 
 Unedited recordings from our `<1 ms` local browser testbed. Even on the **easiest quasi-static task (`T0`)**, Real OpenAI Skydive is already sluggish and fails **25% (`2/8`)** of runs due to `1.5–3.5 s` pauses jamming into the central wall (mean `3.58 s` across all 8 runs; `1.50 s` best only on a straight-shot doorway alignment), before collapsing to **`0/14 = 0.0%`** across `T1a–T3`:
 
-### Live `T0` · Even Quasi-Static Navigation Exposes Cloud Lag (`Real Skydive FAILED 6.0 s` | `PASS 1.5 s` | `Zoe PASS 2.2 s`)
-![Live T0 Real Skydive vs Zoe](results/live_gifs/live_T0_skydive_vs_zoe.gif)
+### Live `T0` · Even Quasi-Static Navigation Exposes Cloud Lag (`Real Skydive FAILED 6.0 s` | `PASS 1.5 s` | `Human PASS 2.2 s`)
+![Live T0 Real Skydive vs Human](results/live_gifs/live_T0_skydive_vs_human.gif)
 
-### Live `T1b` · MuJoCo CartPole (`Real Skydive 0/3, 5 cmds` vs. `Zoe 0/2, 46 cmds!`)
-![Live T1b Real Skydive vs Zoe](results/live_gifs/live_T1b_skydive_vs_zoe.gif)
+### Live `T1b` · MuJoCo CartPole (`Real Skydive 0/3, 5 cmds` vs. `Human 0/2, 46 cmds!`)
+![Live T1b Real Skydive vs Human](results/live_gifs/live_T1b_skydive_vs_human.gif)
 
-### Live `T2` · Blind-CartPole `300 ms` Blackout (`Real Skydive 0/3` vs. `Zoe 0/4`)
-![Live T2 Real Skydive vs Zoe](results/live_gifs/live_T2_skydive_vs_zoe.gif)
+### Live `T2` · Blind-CartPole `300 ms` Blackout (`Real Skydive 0/3` vs. `Human 0/4`)
+![Live T2 Real Skydive vs Human](results/live_gifs/live_T2_skydive_vs_human.gif)
 
-### Live `T3` · Ice-Cliff (`Real Skydive 0.70 s Instant Crash` vs. `Zoe 7.1× Adaptation, 2.54 s!`)
-![Live T3 Real Skydive vs Zoe](results/live_gifs/live_T3_skydive_vs_zoe.gif)
+### Live `T3` · Ice-Cliff (`Real Skydive 0.70 s Instant Crash` vs. `Human 7.1× Adaptation, 2.54 s!`)
+![Live T3 Real Skydive vs Human](results/live_gifs/live_T3_skydive_vs_human.gif)
 
 *(All 5 live comparison GIFs including `T1a` are in `results/live_gifs/` and embedded on the [Project Page](docs/index.html) & [Leaderboard](docs/leaderboard.html).)*
 

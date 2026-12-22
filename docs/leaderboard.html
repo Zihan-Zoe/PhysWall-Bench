@@ -452,7 +452,7 @@ const TAB_CONFIG = {
   },
   T0: {
     desc: "<strong>T0 &middot; Quasi-Static TwoRoom Calibration:</strong> Steer the blue dot through the central doorway to the green goal. <strong>Zoe</strong> clears cleanly (100%, 2.20 s), while <strong>Real OpenAI Skydive</strong> already struggles with 1.5&ndash;3.5 s pauses (75% SR, 25% wall-stall timeouts, mean 3.58 s across all 8 trials; 1.50 s only on a straight-shot doorway seed).",
-    clip: { src: "assets/live_gifs/live_T0_skydive_vs_zoe.gif", title: "Live T0 Replay: Real OpenAI Skydive (Wall-Stuck FAILED vs. Straight-Shot PASS) vs. Zoe", cap: "Notice how even on the simplest 2D task, Real Skydive's 3.99 s cloud pause (left) jams into the divider wall and times out at 6.0 s." },
+    clip: { src: "assets/live_gifs/live_T0_skydive_vs_human.gif", title: "Live T0 Replay: Real OpenAI Skydive (Wall-Stuck FAILED vs. Straight-Shot PASS) vs. Human Baseline", cap: "Notice how even on the simplest 2D task, Real Skydive's 3.99 s cloud pause (left) jams into the divider wall and times out at 6.0 s." },
     defaultSort: { key: "best_clear", asc: true },
     presets: [
       { label: "Fastest Clear (s)", key: "best_clear", asc: true },
@@ -470,7 +470,7 @@ const TAB_CONFIG = {
   },
   T1a: {
     desc: "<strong>T1a &middot; Real MuJoCo Pendulum-Swingup (dt = 20 ms):</strong> Pump energy and balance upright for &ge;1.0 s. Compare <em>Success Rate</em>, <em>Median Loop Latency</em>, and <em>Peak Burst Speed</em> (Zoe hits 68.4 ms / 14.6 Hz bursts!).",
-    clip: { src: "assets/live_gifs/live_T1a_skydive_vs_zoe.gif", title: "Live T1a Replay: Real OpenAI Skydive (0/5, 1.57 s/cmd) vs. Zoe (0/3, 68.4 ms peak burst)", cap: "Both live contenders hit the inverted-pendulum bandwidth wall despite Zoe firing rapid 68 ms corrections." },
+    clip: { src: "assets/live_gifs/live_T1a_skydive_vs_human.gif", title: "Live T1a Replay: Real OpenAI Skydive (0/5, 1.57 s/cmd) vs. Human Baseline (0/3, 68.4 ms peak burst)", cap: "Both live contenders hit the inverted-pendulum bandwidth wall despite rapid 68 ms human corrections." },
     defaultSort: { key: "sr", asc: false },
     presets: [
       { label: "Success Rate (%)", key: "sr", asc: false },
@@ -487,7 +487,7 @@ const TAB_CONFIG = {
   },
   T1b: {
     desc: "<strong>T1b &middot; Real MuJoCo CartPole-Swingup (dt = 10 ms):</strong> Razor-sharp ~75 ms Bode/Nyquist delay cliff! Any controller with visual-motor delay &ge;100 ms (biological or cloud) hits 0%.",
-    clip: { src: "assets/live_gifs/live_T1b_skydive_vs_zoe.gif", title: "Live T1b Replay: Real OpenAI Skydive (0/3, 5 cmds in 4.5 s) vs. Zoe (0/2, 46 cmds!)", cap: "Real Skydive only fits 5 commands into the entire 4.5 s run; Zoe fires 46 commands yet still cannot cross the ~75 ms delay wall." },
+    clip: { src: "assets/live_gifs/live_T1b_skydive_vs_human.gif", title: "Live T1b Replay: Real OpenAI Skydive (0/3, 5 cmds in 4.5 s) vs. Human Baseline (0/2, 46 cmds!)", cap: "Real Skydive only fits 5 commands into the entire 4.5 s run; Human fires 46 commands yet still cannot cross the ~75 ms delay wall." },
     defaultSort: { key: "sr", asc: false },
     presets: [
       { label: "Success Rate (%)", key: "sr", asc: false },
@@ -504,7 +504,7 @@ const TAB_CONFIG = {
   },
   T2: {
     desc: "<strong>T2 &middot; Real MuJoCo Blind-CartPole (300 ms Camera Blackout, Oracle at 0 ms Latency!):</strong> Even at 0 ms, visual-only Oracle freezes during blackout and falls at <strong>0.78 s</strong> &mdash; while <strong>Zoe (1.36 s)</strong> and <strong>Real Skydive (1.36 s)</strong> survive past the blackout, and <strong>Ref. VAJP (84% / 90% mean)</strong> dominates matched <strong>Pure-BC (36%)</strong> via forward dynamics imagination!",
-    clip: { src: "assets/live_gifs/live_T2_skydive_vs_zoe.gif", title: "Live T2 Replay: Real OpenAI Skydive (0/3, 1.36 s) vs. Zoe (0/4, 1.36 s) — 300 ms Camera Blackout", cap: "Both live recordings show the exact red CAMERA BLACKOUT! window (0.45-0.75 s) before losing upright balance." },
+    clip: { src: "assets/live_gifs/live_T2_skydive_vs_human.gif", title: "Live T2 Replay: Real OpenAI Skydive (0/3, 1.36 s) vs. Human Baseline (0/4, 1.36 s) — 300 ms Camera Blackout", cap: "Both live recordings show the exact red CAMERA BLACKOUT! window (0.45-0.75 s) before losing upright balance." },
     defaultSort: { key: "sr", asc: false },
     presets: [
       { label: "300ms Dark SR (%)", key: "sr", asc: false },
@@ -523,7 +523,7 @@ const TAB_CONFIG = {
   },
   T3: {
     desc: "<strong>T3 &middot; Fragile High-Inertia Ice-Cliff Corridor (1 Contact = Fatal Crash):</strong> Try sorting by <em>Best Survival Endurance (s)</em>! <strong>Zoe's 2.54 s (7.1&times; single-trial mental braking adaptation)</strong> beats every single non-MPC &amp; delayed contender — outlasting Oracle Reactive 0 ms (0.92 s), Oracle MPC 200 ms (1.06 s), and Real Skydive (0.70 s)!",
-    clip: { src: "assets/live_gifs/live_T3_skydive_vs_zoe.gif", title: "Live T3 Replay: Real OpenAI Skydive (0.70 s Instant Crash) vs. Zoe (7.1x Mental Braking Adaptation, 2.54 s!)", cap: "Real Skydive slams into the very first bend after 1 command; Zoe clears the entire first hairpin all the way to the second summit!" },
+    clip: { src: "assets/live_gifs/live_T3_skydive_vs_human.gif", title: "Live T3 Replay: Real OpenAI Skydive (0.70 s Instant Crash) vs. Human Baseline (7.1x Mental Braking Adaptation, 2.54 s!)", cap: "Real Skydive slams into the very first bend after 1 command; Human clears the entire first hairpin all the way to the second summit!" },
     defaultSort: { key: "best_surv", asc: false },
     presets: [
       { label: "Best Survival / Clear (s)", key: "best_surv", asc: false },
