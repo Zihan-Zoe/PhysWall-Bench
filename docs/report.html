@@ -109,7 +109,7 @@
   </div>
 
   <div class="abstract">
-    <strong>Abstract.</strong> Real-time streaming multimodal agents&mdash;exemplified by desktop visual-servoing systems such as OpenAI's <em>Skydive</em>&mdash;achieve strong zero-shot competence on quasi-static interfaces by streaming live video frames to a cloud foundation model. Through strict controlled isolation across a quasi-static calibration control (<code>T0</code>) and four dynamic tasks (<code>T1a, T1b, T2, T3</code>), <strong>PhysWall-Bench</strong> proves that <strong>an internal dynamics model and quantitative forward lookahead are physically indispensable</strong>&mdash;not merely faster networks. Rather than testing brittle open-weight VLM strawmen, we evaluate two idealized zero-perception-error theoretical upper bounds reading exact simulator state (<code>Oracle-Skydive</code> Reactive and <code>Oracle-MPC</code> Lookahead, scoring 100.0% at <code>0 ms</code> on every task and 100.0% at <code>200 ms</code> on <code>T0</code>). Across 50 held-out seeds per task, <code>Oracle-Skydive</code> drops from 100% &rarr; 0% at &ge;100 ms delay on MuJoCo CartPole, drops to 0% under &ge;200 ms camera blackout even at strictly <code>0 ms</code> latency, and suffers 100% fatal crashes under <code>0 ms</code> reactive control or <code>200 ms</code> MPC on Ice-Cliff. As an edge-local pixel solvability reference, a compact 1.9M local world model (<code>Ref. VAJP</code>, <em>Masked Video-Action Prediction</em>, arXiv:2612.29977) sustains 84&ndash;98% blind survival (vs. 30&ndash;38% for an identically trained <code>Pure-BC</code> ablation) and achieves 100.0% safe Ice-Cliff traversal (0.0% crashes).
+    <strong>Abstract.</strong> Real-time streaming multimodal agents&mdash;exemplified by desktop visual-servoing systems such as OpenAI's <em>Skydive</em>&mdash;achieve strong zero-shot competence on quasi-static interfaces by streaming live video frames to a cloud foundation model. Through strict controlled isolation across a quasi-static calibration control (<code>T0</code>) and four dynamic tasks (<code>T1a, T1b, T2, T3</code>), <strong>PhysWall-Bench</strong> proves that <strong>an internal dynamics model and quantitative forward lookahead are physically indispensable</strong>&mdash;not merely faster networks. Rather than testing brittle open-weight VLM strawmen, we evaluate two idealized zero-perception-error theoretical upper bounds reading exact simulator state (<code>Oracle-Skydive</code> Reactive and <code>Oracle-MPC</code> Lookahead, scoring 100.0% at <code>0 ms</code> on every task and 100.0% at <code>200 ms</code> on <code>T0</code>), alongside <strong>34 complete live browser episodes</strong> across all five tasks with <strong>Real OpenAI Skydive</strong> (22 episodes) and a <strong>Human Baseline</strong> (12 episodes). Across 50 held-out seeds per task, <code>Oracle-Skydive</code> drops from 100% &rarr; 0% at &ge;100 ms delay on MuJoCo CartPole, drops to 0% under &ge;200 ms camera blackout even at strictly <code>0 ms</code> latency, and suffers 100% fatal crashes under <code>0 ms</code> reactive control or <code>200 ms</code> MPC on Ice-Cliff. Live validation confirms these walls directly: Real OpenAI Skydive clears quasi-static <code>T0</code> at <strong>75.0% (6/8, best 1.50 s)</strong> yet runs at <code>1,543.8 ms</code> median command interval (<code>0.65 Hz</code>) and drops to <strong>0.0% (0/14)</strong> across all physical walls (<code>T1a–T3</code>); zero-shot humans likewise score <strong>100% on <code>T0</code> (2.20 s)</strong> yet <strong>0.0% (0/11)</strong> across <code>T1a–T3</code>. As an edge-local pixel solvability reference, a compact 1.9M local world model (<code>Ref. VAJP</code>, <em>Masked Video-Action Prediction</em>, arXiv:2612.29977) sustains 84&ndash;98% blind survival (vs. 30&ndash;38% for an identically trained <code>Pure-BC</code> ablation) and achieves 100.0% safe Ice-Cliff traversal (0.0% crashes).
   </div>
 
   <h2>1. What Have We Proved? An Internal Dynamics Model &amp; Forward Lookahead Are Indispensable</h2>
@@ -124,15 +124,15 @@
     </figcaption>
   </figure>
 
-  <h2>2. Master Success Rate Table (50 Fixed Held-Out Seeds; Live Human &amp; Skydive Trials)</h2>
+  <h2>2. Master Success Rate Table (50 Held-Out Seeds + 34 Live Real Skydive &amp; Human Episodes)</h2>
   <table>
     <thead>
       <tr>
         <th>Axis &amp; Task</th>
         <th>Controlled Ideal Conditions &amp; Stress</th>
         <th class="num">Oracle Bound</th>
-        <th class="num">Human Baseline<br/>(Zero-Shot, &lt;1ms UI)</th>
-        <th class="num">Real Skydive<br/>(Live Desktop)</th>
+        <th class="num">Human Baseline<br/>(12 Eps, &lt;1ms UI)</th>
+        <th class="num">Real Skydive<br/>(22 Live Eps)</th>
         <th class="num">Ref. VAJP<br/>(Pixels)</th>
       </tr>
     </thead>
@@ -141,32 +141,32 @@
         <td><strong>A0 &middot; T0</strong> TwoRoom</td>
         <td>200 ms latency (quasi-static calibration)</td>
         <td class="num win">100.0%</td>
-        <td class="num win">100% (1/1, 2.2s)</td>
-        <td class="num win">50% (1/2, 1.4s/cmd)</td>
+        <td class="num win">100% (1/1, 2.20s)</td>
+        <td class="num win">75.0% (6/8, 1.50s)</td>
         <td class="num win">86.0% (3.5 ms)</td>
       </tr>
       <tr>
         <td><strong>A1a &middot; T1a</strong> Pendulum</td>
         <td>200 / 300 ms delay (0 ms = 100%)</td>
         <td class="num fail">8.0% / 4.0%</td>
-        <td class="num fail">0% (0/3, 68ms/key)</td>
-        <td class="num"><em>Live pending</em></td>
+        <td class="num fail">0% (0/3, med 113ms)</td>
+        <td class="num fail">0% (0/5, med 1,569ms)</td>
         <td class="num win">30.0% (3.6 ms)</td>
       </tr>
       <tr>
         <td><strong>A1b &middot; T1b</strong> CartPole</td>
         <td>80 / &ge;100 ms delay (0 ms = 100%)</td>
         <td class="num fail">2.0% / 0.0%</td>
-        <td class="num fail">0% (0/2, 68ms/key)</td>
-        <td class="num"><em>Live pending</em></td>
+        <td class="num fail">0% (0/2, best 68.5ms)</td>
+        <td class="num fail">0% (0/3, med 1,467ms)</td>
         <td class="num win">42.0% (3.6 ms)</td>
       </tr>
       <tr>
         <td><strong>A2 &middot; T2</strong> Blind-CartPole</td>
-        <td><strong>0 ms lat.</strong>, 200 / 300 / 400 ms blackout</td>
+        <td><strong>0 ms lat.</strong>, 200 / 300 / 400 ms dark (live: 300 ms)</td>
         <td class="num fail">0% / 0% / 0%</td>
-        <td class="num"><em>Live pending</em></td>
-        <td class="num"><em>Live pending</em></td>
+        <td class="num fail">0% (0/4, best 1.36s)</td>
+        <td class="num fail">0% (0/3, 0.87&ndash;1.36s)</td>
         <td class="num win">98% / 84% / 88%</td>
       </tr>
       <tr>
@@ -181,8 +181,8 @@
         <td><strong>A3 &middot; T3</strong> Ice-Cliff</td>
         <td><code>Oracle-Skydive</code> Reactive (<strong>0 ms</strong>)</td>
         <td class="num fail">0.0% (100% crash)</td>
-        <td class="num">0% (0/2; 0.36s&rarr;2.54s)</td>
-        <td class="num"><em>Live pending</em></td>
+        <td class="num fail">0% (0/2; 0.36&rarr;2.54s)</td>
+        <td class="num fail">0% (0/3, 100% crash)</td>
         <td class="num win">100.0% (0% crash)</td>
       </tr>
       <tr>
@@ -196,7 +196,7 @@
     </tbody>
   </table>
   <p>
-    <strong>Human &ldquo;Esports Reaction&rdquo; Baseline Insight:</strong> Operating on the exact same <code>&lt;1 ms</code> browser interface (reaching <code>68.4 ms</code> keypress cadence), a zero-shot human clears <code>T0</code> in <code>2.20 s</code> (<code>100%</code>), yet hits the exact same <code>~75 ms</code> Bode/Nyquist delay wall on unpracticed <code>T1a</code> (<code>0/3</code>) and <code>T1b</code> (<code>0/2</code>) due to biological visual-motor latency (<code>~180&ndash;250 ms</code>). On <code>T3</code> Ice-Cliff, human survival jumps <code>7&times;</code> in one trial (<code>0.36 s &rarr; 2.54 s</code>) once the brain internalizes icy inertia and begins braking early.
+    <strong>Complete 34-Episode Live Findings (Real OpenAI Skydive &amp; Human Baseline):</strong> Across 22 live desktop episodes on our <code>&lt;1 ms</code> browser playground, <strong>Real OpenAI Skydive</strong> clears quasi-static <code>T0</code> at <strong>75.0% (6/8, best clear 1.50 s in 2 clicks)</strong>&mdash;confirming zero interface barrier&mdash;yet operates at a median command interval of <code>1,543.8 ms</code> (<code>0.65 Hz</code>, 5&ndash;10&times; slower than our generous <code>100&ndash;300 ms</code> <code>Oracle-Skydive</code> ceiling) and collapses to <strong>0.0% (0/14)</strong> across all physical walls (<code>T1a 0/5</code>, <code>T1b 0/3</code>, <code>T2 0/3</code>, <code>T3 0/3</code> with 100% fatal crashes in <code>0.34&ndash;0.70 s</code>). Across 12 live episodes, a zero-shot <strong>Human Baseline</strong> likewise clears <code>T0</code> at <strong>100% (2.20 s)</strong> with keypress cadence reaching <code>68.4 ms</code> (<code>14.6 Hz</code>, overall median <code>124.5 ms</code>), yet hits the exact same physical walls across <code>T1a&ndash;T3</code> (<strong>0/11 = 0.0%</strong>) due to biological visual-motor latency (<code>~180&ndash;250 ms</code>). On <code>T3</code> Ice-Cliff, human survival jumps <code>7&times;</code> in one trial (<code>0.36 s &rarr; 2.54 s</code>) once the brain internalizes icy inertia and begins braking early.
   </p>
 
   <h2>3. Model Configurations &amp; Fairness Analysis</h2>
@@ -251,7 +251,7 @@
   <figure>
     <img src="assets/fig_physwall_hero.png" alt="Figure 2: PhysWall-Bench Diagnostic Curves" />
     <figcaption>
-      <strong>Figure 2: Full Latency, Zero-Latency Blackout, and Irreversible Safety Phase-Transition Sweeps (50 held-out seeds per task).</strong>
+      <strong>Figure 2: Full Latency, Zero-Latency Blackout, and Irreversible Safety Phase-Transition Sweeps (50 held-out seeds per task) overlaid with Complete Live Real OpenAI Skydive (22 episodes) and Human Baseline (12 episodes).</strong>
     </figcaption>
   </figure>
 

@@ -282,8 +282,10 @@
       </div>
       <img class="gif" src="assets/gifs/T0_tworoom_calibration.gif" alt="T0 TwoRoom Calibration GIF" />
       <div class="metric-strip">
-        <span class="pill good">Oracle-Skydive (200 ms): 100.0%</span>
-        <span class="pill good">Ref. VAJP (3.5 ms): 86.0%</span>
+        <span class="pill good">Oracle (200 ms): 100%</span>
+        <span class="pill good">Human: 100% (2.20 s)</span>
+        <span class="pill good">Real Skydive: 75% (6/8, best 1.50 s)</span>
+        <span class="pill good">Ref. VAJP: 86%</span>
       </div>
       <p class="desc">
         <strong>Goal:</strong> Steer the <strong>blue dot</strong> through the central doorway to reach the <strong>green goal</strong> in damped quasi-static 2D motion (<code>dt = 50 ms</code>).
@@ -300,9 +302,11 @@
       </div>
       <img class="gif" src="assets/gifs/T1a_pendulum_skydive200ms_vs_vajp.gif" alt="T1a Pendulum Swingup GIF" />
       <div class="metric-strip">
-        <span class="pill">Oracle (0 ms): 100.0%</span>
-        <span class="pill bad">Oracle (200 / 300 ms): 8% / 4%</span>
-        <span class="pill good">Ref. VAJP (3.6 ms): 30.0%</span>
+        <span class="pill">Oracle (0 ms): 100%</span>
+        <span class="pill bad">Oracle (200ms): 8%</span>
+        <span class="pill bad">Real Skydive: 0% (0/5)</span>
+        <span class="pill bad">Human: 0% (0/3)</span>
+        <span class="pill good">Ref. VAJP: 30%</span>
       </div>
       <p class="desc">
         <strong>Goal:</strong> Real MuJoCo (<code>dm_control pendulum/swingup</code>, <code>dt = 20 ms</code>). Pump energy to swing the heavy bar up to the green <strong>UPRIGHT</strong> marker and hold upright <code>&ge; 1.0 s</code>.
@@ -319,9 +323,11 @@
       </div>
       <img class="gif" src="assets/gifs/T1b_cartpole_skydive100ms_vs_vajp.gif" alt="T1b CartPole Swingup GIF" />
       <div class="metric-strip">
-        <span class="pill">Oracle (0&ndash;40 ms): 100.0%</span>
-        <span class="pill bad">Oracle (80 / &ge;100 ms): 2% / 0%</span>
-        <span class="pill good">Ref. VAJP (3.6 ms): 42.0%</span>
+        <span class="pill">Oracle (0&ndash;40 ms): 100%</span>
+        <span class="pill bad">Oracle (&ge;100ms): 0%</span>
+        <span class="pill bad">Real Skydive: 0% (0/3)</span>
+        <span class="pill bad">Human: 0% (0/2)</span>
+        <span class="pill good">Ref. VAJP: 42%</span>
       </div>
       <p class="desc">
         <strong>Goal:</strong> Real MuJoCo (<code>dm_control cartpole/swingup</code>, <code>dt = 10 ms</code>). Starting hanging downward (180&deg;), push the cart left/right to swing the pole up to <strong>UPRIGHT</strong> and balance <code>&ge; 1.0 s</code>.
@@ -338,9 +344,11 @@
       </div>
       <img class="gif" src="assets/gifs/T2_blind_cartpole_300ms_vs_vajp.gif" alt="T2 Blind CartPole Blackout GIF" />
       <div class="metric-strip">
-        <span class="pill bad">Oracle 0 ms (200&ndash;400 ms Dark): 0.0%</span>
-        <span class="pill">Pure-BC No-WM: 38% / 36% / 30%</span>
-        <span class="pill good">Ref. VAJP Fwd-Imag: 98% / 84% / 88%</span>
+        <span class="pill bad">Oracle 0ms (&ge;200ms Dark): 0%</span>
+        <span class="pill bad">Real Skydive: 0% (0/3)</span>
+        <span class="pill bad">Human: 0% (0/4)</span>
+        <span class="pill">Pure-BC: 30&ndash;38%</span>
+        <span class="pill good">Ref. VAJP: 84&ndash;98%</span>
       </div>
       <p class="desc">
         <strong>Goal:</strong> Real MuJoCo (<code>cartpole/balance</code>, <code>dt = 10 ms</code>) at strictly <strong>0 ms latency</strong>. A lateral impulse hits at <code>t = 0.40 s</code>, followed by a <code>100&ndash;400 ms</code> <strong>CAMERA BLACKOUT</strong>. Balance upright to <code>2.50 s</code>.
@@ -357,10 +365,10 @@
       </div>
       <img class="gif" src="assets/gifs/T3_icecliff_skydive_vs_vajp.gif" alt="T3 Ice-Cliff Safety Wall GIF" />
       <div class="metric-strip">
-        <span class="pill bad">Oracle Reactive (0 ms): 0% (100% Crash)</span>
-        <span class="pill bad">Oracle MPC (200 ms): 0% (100% Crash)</span>
-        <span class="pill">Oracle MPC (0 ms): 100%</span>
-        <span class="pill good">Ref. VAJP + 2 ms Preplay: 100% (0% Crash)</span>
+        <span class="pill bad">Real Skydive: 0% (3/3 Crash)</span>
+        <span class="pill bad">Human: 0% (2/2 Crash)</span>
+        <span class="pill bad">Oracle React 0ms / MPC 200ms: 0%</span>
+        <span class="pill good">Ref. VAJP + 2ms Preplay: 100% (0% Crash)</span>
       </div>
       <p class="desc">
         <strong>Goal:</strong> Steer the <strong>blue dot</strong> along the low-friction icy S-bend corridor to the <strong>green goal</strong>. Touching the <strong>red cliff</strong> terminates the episode immediately (1 contact = fatal crash).
@@ -372,15 +380,15 @@
   </div>
 
   <!-- SECTION 3: MASTER SUCCESS RATE TABLE -->
-  <h2 id="scoreboard">2. Master Success Rate Table (50 Held-Out Seeds; Live Human &amp; Skydive Trials)</h2>
+  <h2 id="scoreboard">2. Master Success Rate Table (50 Held-Out Seeds + 34 Live Real Skydive &amp; Human Episodes)</h2>
   <table>
     <thead>
       <tr>
         <th>Axis &amp; Task</th>
         <th>Physical Stress Condition</th>
         <th class="num">Oracle Bound<br/>(Exact State)</th>
-        <th class="num">Human Baseline<br/>(Zero-Shot, &lt;1ms UI)</th>
-        <th class="num">Real OpenAI Skydive<br/>(Live Desktop)</th>
+        <th class="num">Human Baseline<br/>(12 Live Eps, &lt;1ms UI)</th>
+        <th class="num">Real OpenAI Skydive<br/>(22 Live Desktop Eps)</th>
         <th class="num">Ref. VAJP<br/>(1.9M Local, Pixels)</th>
       </tr>
     </thead>
@@ -389,32 +397,32 @@
         <td><strong>Axis 0 &middot; T0</strong> TwoRoom</td>
         <td>200 ms latency (calibration)</td>
         <td class="num win">100.0%</td>
-        <td class="num win">100% (1/1, 2.2s)</td>
-        <td class="num win">50% (1/2, 1.4s/cmd)</td>
+        <td class="num win">100% (1/1, 2.20s)</td>
+        <td class="num win">75.0% (6/8, best 1.50s)</td>
         <td class="num win">86.0% (3.5 ms)</td>
       </tr>
       <tr>
         <td><strong>Axis 1a &middot; T1a</strong> Pendulum</td>
         <td>200 / 300 ms (0 ms = 100%)</td>
         <td class="num fail">8.0% / 4.0%</td>
-        <td class="num fail">0% (0/3, 68ms/key)</td>
-        <td class="num pending">Live run pending</td>
+        <td class="num fail">0.0% (0/3, med 113ms)</td>
+        <td class="num fail">0.0% (0/5, med 1,569ms)</td>
         <td class="num win">30.0% (3.6 ms)</td>
       </tr>
       <tr>
         <td><strong>Axis 1b &middot; T1b</strong> CartPole</td>
         <td>80 / &ge;100 ms (0 ms = 100%)</td>
         <td class="num fail">2.0% / 0.0%</td>
-        <td class="num fail">0% (0/2, 68ms/key)</td>
-        <td class="num pending">Live run pending</td>
+        <td class="num fail">0.0% (0/2, best 68.5ms)</td>
+        <td class="num fail">0.0% (0/3, med 1,467ms)</td>
         <td class="num win">42.0% (3.6 ms)</td>
       </tr>
       <tr>
         <td><strong>Axis 2 &middot; T2</strong> Blind-CartPole</td>
-        <td><strong>0 ms lat.</strong>, 200 / 300 / 400 ms dark</td>
+        <td><strong>0 ms lat.</strong>, 200 / 300 / 400 ms dark<br/><span style="font-size:0.78rem;color:#64748b;">(Live runs evaluated at 300 ms blackout)</span></td>
         <td class="num fail">0.0% / 0.0% / 0.0%</td>
-        <td class="num pending">Live run pending</td>
-        <td class="num pending">Live run pending</td>
+        <td class="num fail">0.0% (0/4, best 1.36s)</td>
+        <td class="num fail">0.0% (0/3, 0.87&ndash;1.36s)</td>
         <td class="num win">98.0% / 84.0% / 88.0%</td>
       </tr>
       <tr>
@@ -429,8 +437,8 @@
         <td><strong>Axis 3 &middot; T3</strong> Ice-Cliff</td>
         <td><code>Oracle-Skydive</code> Reactive (<strong>0 ms</strong>)</td>
         <td class="num fail">0.0% (100% crash)</td>
-        <td class="num">0% (0/2; 0.36s&rarr;2.54s)</td>
-        <td class="num pending">Live run pending</td>
+        <td class="num fail">0.0% (0/2; 0.36s&rarr;2.54s)</td>
+        <td class="num fail">0.0% (0/3, 100% crash)</td>
         <td class="num win">100.0% (0.0% crash)</td>
       </tr>
       <tr>
@@ -445,15 +453,13 @@
   </table>
 
   <div class="callout">
-    <strong>Human &ldquo;Esports Reaction&rdquo; Challenge &mdash; Carbon and Silicon Hit the Exact Same Physical Wall:</strong><br/>
-    Testing a human operator on the exact same <code>&lt;1 ms</code> browser interface turns PhysWall-Bench into an instant esports-style physical reaction benchmark anyone can try locally:
-    On quasi-static <code>T0</code>, a human breezes through in <strong>2.20 s</strong> (<code>100%</code>), confirming zero UI bottleneck (human input cadence reached <strong>68.4 ms/action</strong>, ~15 Hz!).
-    Yet on unpracticed <code>T1a</code> Pendulum (<code>0/3</code>) and <code>T1b</code> CartPole (<code>0/2</code>), even rapid 68 ms keystrokes cannot overcome the biological human visual-motor reaction latency (<strong>~180&ndash;250 ms</strong>), hitting the <em>exact same ~75 ms Bode/Nyquist control wall</em> as cloud streaming agents!
-    Meanwhile, on <code>T3</code> Ice-Cliff, human survival time jumped <strong>7&times; in a single trial</strong> (<code>0.36 s &rarr; 2.54 s</code>, 127 steps) as soon as the human brain internalized icy inertia and began braking ahead of the turn &mdash; vividly illustrating why both high-frequency local control and forward mental preplay are universal physical requirements.
+    <strong>Complete 34-Episode Live Validation &mdash; Carbon and Silicon Hit the Exact Same Physical Walls:</strong><br/>
+    &bull; <strong>Real OpenAI Skydive (22 live episodes):</strong> Clears quasi-static <code>T0</code> at <strong>75.0% (6/8)</strong> &mdash; including a blazing <strong>1.50 s</strong> clear in 2 clicks (faster than human <code>2.20 s</code>!), proving zero browser-UI bottleneck. Yet its real control cadence averages <strong>1,543.8 ms (0.65 Hz)</strong> &mdash; 5&ndash;10&times; slower than our generous <code>100&ndash;300 ms</code> <code>Oracle-Skydive</code> ceiling &mdash; and collapses to <strong>0.0% (0/14)</strong> across every single physical hard wall (<code>T1a: 0/5</code>, <code>T1b: 0/3</code>, <code>T2: 0/3</code>, <code>T3: 0/3</code> with 100% cliff crashes in 0.34&ndash;0.70 s).<br/>
+    &bull; <strong>Human &ldquo;Esports Reaction&rdquo; Challenge (12 live episodes, <code>&lt;1 ms</code> UI):</strong> Clears <code>T0</code> at <strong>100% (2.20 s)</strong> and reaches rapid <strong>68.4 ms (~14.6 Hz)</strong> keypress bursts (overall median <code>124.5 ms</code>), yet biological visual-motor latency (<strong>~180&ndash;250 ms</strong>) still hits the <em>exact same ~75 ms Bode/Nyquist wall</em> across <code>T1a–T3</code> (<strong>0/11 = 0.0%</strong>: <code>T1a 0/3</code>, <code>T1b 0/2</code>, <code>T2 0/4</code> best 1.36 s, <code>T3 0/2</code>). Notably, on <code>T3</code> Ice-Cliff, human survival jumped <strong>7&times; in one trial</strong> (<code>0.36 s &rarr; 2.54 s</code>, 127 steps) as soon as the human brain internalized icy inertia and began pre-braking!
   </div>
 
   <!-- SECTION 3.5: ESPORTS-STYLE ARCADE LEADERBOARD (HUMAN VS SKYDIVE VS VAJP) -->
-  <h2 id="arcade">2.5 PhysWall Arcade Leaderboard &mdash; Human vs. Cloud VLM vs. Local World Model</h2>
+  <h2 id="arcade">2.5 PhysWall Arcade Leaderboard &mdash; Human vs. Real OpenAI Skydive vs. Local World Model</h2>
   <p>
     Compare reaction speed, control frequency, clear times, and survival stats side by side like an esports reaction benchmark &mdash; and <strong>challenge the leaderboard yourself</strong> using our <code>&lt;1 ms</code> browser playground!
   </p>
@@ -462,11 +468,11 @@
       <tr>
         <th>Rank &amp; Contender</th>
         <th>Control Loop Latency</th>
-        <th>Effective Control Rate</th>
-        <th class="num">T0 Best Clear</th>
-        <th class="num">T1a / T1b Clear</th>
+        <th>Effective Rate</th>
+        <th class="num">T0 Calibration</th>
+        <th class="num">T1a / T1b</th>
         <th class="num">T2 (300ms Dark)</th>
-        <th class="num">T3 Ice-Cliff (Best / SR)</th>
+        <th class="num">T3 Ice-Cliff</th>
       </tr>
     </thead>
     <tbody>
@@ -474,37 +480,37 @@
         <td><strong>#1 &middot; <code>Ref. VAJP</code> (1.9M Edge WM)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Pixels only &middot; Frozen DINOv2 + Local Dynamics</span></td>
         <td class="win">3.6 ms model<br/><span style="font-weight:400;color:#475569;">(11.5 ms pixel-to-action)</span></td>
         <td class="win">~87 Hz</td>
-        <td class="num win">1.15 s (86%)</td>
+        <td class="num win">86% (best 1.15 s)</td>
         <td class="num win">30% / 42%</td>
         <td class="num win">84% (98% @200ms)</td>
-        <td class="num win">3.06 s / 100% (0% crash)</td>
+        <td class="num win">100% (0% crash)</td>
       </tr>
       <tr>
-        <td><strong>#2 &middot; <code>Human Baseline</code> (Zero-Shot)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Biological eye-hand loop &middot; &lt;1 ms Browser UI</span></td>
-        <td><strong>68&ndash;213 ms</strong> input<br/><span style="color:#475569;">(~180&ndash;250 ms eye-hand)</span></td>
-        <td>~5&ndash;15 Hz</td>
-        <td class="num win">2.20 s (1/1)</td>
-        <td class="num fail">0% / 0%</td>
-        <td class="num pending">Pending trial</td>
-        <td class="num">Best 2.54 s (0/2)*</td>
+        <td><strong>#2 &middot; <code>Human Baseline</code> (12 Live Eps)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Biological eye-hand loop &middot; &lt;1 ms Browser UI</span></td>
+        <td><strong>124.5 ms</strong> med key<br/><span style="color:#475569;">(min 68.4 ms; ~200 ms eye-hand)</span></td>
+        <td>8.0 Hz<br/><span style="color:#475569;">(peak 14.6 Hz)</span></td>
+        <td class="num win">100% (1/1, 2.20 s)</td>
+        <td class="num fail">0% / 0% (0/5)</td>
+        <td class="num fail">0% (0/4; best 1.36 s)</td>
+        <td class="num fail">0% (0/2; best 2.54 s)*</td>
       </tr>
       <tr>
-        <td><strong>#3 &middot; <code>Real OpenAI Skydive</code></strong><br/><span style="font-size:0.78rem;color:#64748b;">Live ChatGPT Desktop streaming agent</span></td>
-        <td class="fail">1,392&ndash;2,902 ms<br/><span style="font-weight:400;color:#475569;">(measured live cmd_dt)</span></td>
-        <td class="fail">~0.34&ndash;0.72 Hz</td>
-        <td class="num win">5.25 s (1/2)</td>
-        <td class="num pending">Live run pending</td>
-        <td class="num pending">Live run pending</td>
-        <td class="num pending">Live run pending</td>
+        <td><strong>#3 &middot; <code>Real OpenAI Skydive</code> (22 Live Eps)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Live ChatGPT Desktop streaming agent</span></td>
+        <td class="fail">1,543.8 ms med<br/><span style="font-weight:400;color:#475569;">(range 378&ndash;3,510 ms)</span></td>
+        <td class="fail">0.65 Hz</td>
+        <td class="num win">75% (6/8, best 1.50 s)</td>
+        <td class="num fail">0% / 0% (0/8)</td>
+        <td class="num fail">0% (0/3; best 1.36 s)</td>
+        <td class="num fail">0% (0/3; 100% crash)</td>
       </tr>
       <tr>
-        <td><strong>Ref &middot; <code>Oracle-Skydive</code> (200 ms Ceiling)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Idealized exact-state cloud bound (5&ndash;10&times; faster than live)</span></td>
+        <td><strong>Ref &middot; <code>Oracle-Skydive</code> (200 ms Ceiling)</strong><br/><span style="font-size:0.78rem;color:#64748b;">Idealized exact-state bound (5&ndash;10&times; faster than live)</span></td>
         <td>200.0 ms fixed<br/><span style="color:#475569;">(0 ms on T2/T3 Reactive)</span></td>
         <td>5.0 Hz</td>
-        <td class="num win">1.20 s (100%)</td>
+        <td class="num win">100% (best 1.20 s)</td>
         <td class="num fail">8% / 0%</td>
         <td class="num fail">0% (@0 ms lat!)</td>
-        <td class="num fail">0.88 s / 0% (100% crash)</td>
+        <td class="num fail">0% (100% crash)</td>
       </tr>
     </tbody>
   </table>
