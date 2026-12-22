@@ -8,8 +8,16 @@
 [![Ref. VAJP Paper](https://img.shields.io/badge/Ref.%20VAJP-arXiv%3A2612.29977-b31b1b.svg)](https://arxiv.org/pdf/2612.29977)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Core Finding:** Even at strictly **`0 ms` transmission latency**, purely reactive visual servoing collapses to **`0%`** without an **internal forward dynamics model (`T2`)** and **quantitative multi-step forward lookahead (`T3`)**, on top of local high-frequency bandwidth (`T1`).  
-> 🌐 **Full Interactive Project Page:** [`docs/index.html`](docs/index.html) · 🏆 **Interactive Multi-Metric Leaderboard (Overall & Per-Game):** [`docs/leaderboard.html`](docs/leaderboard.html) · 📄 **Technical Report:** [`docs/report.html`](docs/report.html)
+> [!IMPORTANT]
+> ## Core Finding: An Internal Dynamics Model & Quantitative Forward Lookahead Are Physically Indispensable (Not Just Faster Networks!)
+>
+> **Even at strictly `0 ms` transmission latency (infinite network speed!) with exact simulator state**, purely reactive visual servoing **still collapses to `0%`** whenever physical survival requires:
+>
+> 1. **Wall 1 · Local High-Frequency Bandwidth (`T1a` / `T1b`):** Unstable MuJoCo CartPole enforces a razor-sharp `~75 ms` Bode/Nyquist delay cliff — **`Oracle-Skydive` plunges `100% → 0%` at `≥100 ms`** (and both live **Real OpenAI Skydive `1,544 ms`** and **Human `~200 ms`** score **`0%`**).
+> 2. **Wall 2 · Internal Forward Dynamics Model (`T2`, Locked at `0 ms` Latency!):** Even with `0 ms` delay, visual-only `Oracle-Skydive` collapses to **`0.0%`** under `≥200 ms` camera blackout (matched `Pure-BC` drops to `30–38%`), whereas local forward dynamics imagination (`Ref. VAJP`) sustains **`84–98%`**.
+> 3. **Wall 3 · Multi-Step Forward Lookahead / Mental Preplay (`T3`, Locked at `0 ms` Latency, Clear Vision!):** On fragile low-friction ice, `0 ms` reactive visual servoing and `200 ms` lookahead MPC both suffer **`100%` fatal cliff crashes**, whereas local `2 ms` latent preplay achieves **`100.0%` safe arrival (`0.0%` crash)**.
+
+🌐 **Interactive Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Multi-Metric Leaderboard (Overall & Per-Game):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Technical Report:** [`docs/report.html`](docs/report.html)
 
 ---
 
@@ -34,6 +42,26 @@ Left = **`Oracle-Skydive`** (exact simulator state + analytical optimal controll
 
 ---
 
+## Live Desktop Recordings: Real OpenAI Skydive (22 Eps) vs. Zoe (Human, 12 Eps)
+
+Unedited recordings from our `<1 ms` local browser testbed. Even on the **easiest quasi-static task (`T0`)**, Real OpenAI Skydive is already sluggish and fails **25% (`2/8`)** of runs due to `1.5–3.5 s` pauses jamming into the central wall (mean `3.58 s` across all 8 runs; `1.50 s` best only on a straight-shot doorway alignment), before collapsing to **`0/14 = 0.0%`** across `T1a–T3`:
+
+### Live `T0` · Even Quasi-Static Navigation Exposes Cloud Lag (`Real Skydive FAILED 6.0 s` | `PASS 1.5 s` | `Zoe PASS 2.2 s`)
+![Live T0 Real Skydive vs Zoe](results/live_gifs/live_T0_skydive_vs_zoe.gif)
+
+### Live `T1b` · MuJoCo CartPole (`Real Skydive 0/3, 5 cmds` vs. `Zoe 0/2, 46 cmds!`)
+![Live T1b Real Skydive vs Zoe](results/live_gifs/live_T1b_skydive_vs_zoe.gif)
+
+### Live `T2` · Blind-CartPole `300 ms` Blackout (`Real Skydive 0/3` vs. `Zoe 0/4`)
+![Live T2 Real Skydive vs Zoe](results/live_gifs/live_T2_skydive_vs_zoe.gif)
+
+### Live `T3` · Ice-Cliff (`Real Skydive 0.70 s Instant Crash` vs. `Zoe 7.1× Adaptation, 2.54 s!`)
+![Live T3 Real Skydive vs Zoe](results/live_gifs/live_T3_skydive_vs_zoe.gif)
+
+*(All 5 live comparison GIFs including `T1a` are in `results/live_gifs/` and embedded on the [Project Page](docs/index.html) & [Leaderboard](docs/leaderboard.html).)*
+
+---
+
 ## Human "Esports Reaction" Challenge & Arcade Leaderboard (Try It Yourself!)
 
 Think you can beat the ~75 ms CartPole stability wall or brake in time on the icy cliff? Launch our `<1 ms` local browser playground (`Operator: Human Baseline`) and benchmark your real reaction speed against **Real OpenAI Skydive** and **`Ref. VAJP`**:
@@ -45,7 +73,7 @@ Think you can beat the ~75 ms CartPole stability wall or brake in time on the ic
 | **`Real OpenAI Skydive`** (22 Live Desktop Eps) | **`1,543.8 ms`** med (`378–3,510 ms`) | `0.65 Hz` | **`75%`** (`6/8`, best `1.50 s`) | `0% / 0%` (`0/8`) | `0%` (`0/3`, best `1.36 s`) | `0%` (`0/3`, `100%` crash) |
 | **`Oracle-Skydive`** (200 ms Exact-State Ceiling) | `200 ms` (`0 ms` on `T2`/`T3` React.) | `5.0 Hz` | `100%` (`1.20 s`) | `8% / 0%` | `0%` (`0 ms` lat!) | `0%` (`100%` crash) |
 
-- **Complete 34-episode live verification (`T0`–`T3`):** **Real OpenAI Skydive** solves quasi-static `T0` at **`75.0%` (`6/8`, best `1.50 s` in 2 clicks — faster than human `2.20 s`!)**, proving zero browser-UI barrier, yet averages `1,543.8 ms` (`0.65 Hz`) and collapses to **`0.0%` (`0/14`)** across every physical hard wall (`T1a–T3`).
+- **Complete 34-episode live verification (`T0`–`T3`):** Even on the simplest quasi-static task (`T0`), **Real OpenAI Skydive** only scores **`75.0%` (`6/8`, mean `3.58 s`)** — failing 25% of trials when `1.5–3.5 s` pauses jam into the wall (`1.50 s` best only on straight-shot layouts) — and averages `1,543.8 ms` (`0.65 Hz`), collapsing completely to **`0.0%` (`0/14`)** across every physical hard wall (`T1a–T3`).
 - **Carbon hits the exact same physical wall:** Even with rapid **`68.4 ms` (~14.6 Hz)** keypress bursts — easily clearing `T0` in `2.20 s` — a zero-shot human's biological visual-motor latency (**`~180–250 ms`**) scores **`0.0%` (`0/11`)** across `T1a–T3`, while on `T3` Ice-Cliff human survival jumped **7× in one trial** (`0.36 s → 2.54 s`) once the brain began pre-braking!
 - **Challenge the leaderboard:** Play `T0`–`T3` locally (`Operator: Human Baseline`), click **Export JSON Log**, and submit your best verified JSON + auto-recorded GIFs via GitHub Issue / PR!
 

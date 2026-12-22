@@ -379,6 +379,71 @@
     </div>
   </div>
 
+  <!-- SECTION 1.5: LIVE REAL OPENAI SKYDIVE & ZOE RECORDINGS -->
+  <h2 id="live-gifs">1.5 Live Desktop Recordings: Real OpenAI Skydive (22 Eps) vs. Zoe (Human, 12 Eps)</h2>
+  <p>
+    Below are unedited, auto-recorded live clips from our <code>&lt;1 ms</code> browser playground comparing <strong>Real OpenAI Skydive</strong> directly against human challenger <strong>Zoe</strong>. Notice an important empirical reality even on the simplest task (<code>T0</code>): although Real Skydive passes <code>6/8 = 75.0%</code> (confirming clear UI perception), <strong>even quasi-static <code>T0</code> is sluggish and unreliable</strong> &mdash; <code>1.5&ndash;3.5 s</code> cloud pauses repeatedly stall the blue dot against the divider wall and cause <strong>25% timeouts (2/8 <code>FAILED!</code>)</strong>, with its <code>1.50 s</code> best clear occurring only when start and goal lined up straight through the doorway!
+  </p>
+
+  <div class="grid">
+    <div class="card" style="grid-column: 1 / -1;">
+      <div class="card-header">
+        <h3>Live T0 &middot; Even the Easiest Quasi-Static Task Exposes Cloud Lag (Fail vs. Pass vs. Zoe)</h3>
+        <span class="tag">Real Skydive 6/8 (75%, Mean 3.58 s) &middot; Zoe 1/1 (100%, 2.20 s)</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T0_skydive_vs_zoe.gif" alt="Live T0 Real Skydive Failed vs Pass vs Zoe" />
+      <p class="desc">
+        <strong>Left (Real Skydive <code>FAILED</code>, seed 1008, 6.0 s):</strong> Slams into the divider wall and freezes for <code>3.99 s</code> before overshooting past the doorway and timing out.
+        <strong>Middle (Real Skydive <code>PASS</code>, seed 1013, 1.50 s):</strong> Succeeds cleanly only when a straight diagonal shot lines directly through the doorway.
+        <strong>Right (Zoe <code>PASS</code>, seed 1000, 2.20 s):</strong> Smooth continuous human steering through the doorway on the first try.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T1a &middot; MuJoCo Pendulum</h3>
+        <span class="tag wall">Skydive 0/5 &middot; Zoe 0/3</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T1a_skydive_vs_zoe.gif" alt="Live T1a Real Skydive vs Zoe" />
+      <p class="desc">
+        Real Skydive sends only <code>6&ndash;11</code> clicks over 11 s (<code>1,569 ms</code> med); Zoe hits <code>68.4 ms</code> (<code>14.6 Hz</code>) bursts yet biological ~200 ms visual-motor lag still blocks upright stabilization.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T1b &middot; MuJoCo CartPole</h3>
+        <span class="tag wall">Skydive 0/3 &middot; Zoe 0/2</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T1b_skydive_vs_zoe.gif" alt="Live T1b Real Skydive vs Zoe" />
+      <p class="desc">
+        Over the 4.5 s episode, Real Skydive issues just <strong>5 commands total</strong> (<code>1,467 ms</code> med), while Zoe issues 46 rapid corrections (<code>68.5 ms</code> peak) &mdash; both hit the ~75 ms Bode wall.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T2 &middot; Blind-CartPole (300 ms Blackout)</h3>
+        <span class="tag wall">Skydive 0/3 &middot; Zoe 0/4</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T2_skydive_vs_zoe.gif" alt="Live T2 Real Skydive vs Zoe" />
+      <p class="desc">
+        Both recordings capture the live red <code>CAMERA BLACKOUT!</code> window (<code>0.45&ndash;0.75 s</code>) and subsequent fall at <code>1.36 s</code> without a high-frequency forward dynamics model.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Live T3 &middot; Ice-Cliff (Instant Crash vs. 7.1&times; Human Adaptation)</h3>
+        <span class="tag wall">Skydive 0/3 (0.70 s) &middot; Zoe 0/2 (2.54 s)</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/live_T3_skydive_vs_zoe.gif" alt="Live T3 Real Skydive vs Zoe" />
+      <p class="desc">
+        <strong>Left:</strong> Real Skydive crashes on the very first curve in <code>0.70 s</code> (only 1 command sent!). <strong>Right:</strong> Zoe internalizes icy momentum in a single trial, clearing the entire first hairpin all the way up to the second ridge (<code>2.54 s</code>, 127 steps)!
+      </p>
+    </div>
+  </div>
+
   <!-- SECTION 3: MASTER SUCCESS RATE TABLE -->
   <h2 id="scoreboard">2. Master Success Rate Table (50 Held-Out Seeds + 34 Live Real Skydive &amp; Human Episodes)</h2>
   <table>
@@ -454,8 +519,8 @@
 
   <div class="callout">
     <strong>Complete 34-Episode Live Validation &mdash; Carbon and Silicon Hit the Exact Same Physical Walls:</strong><br/>
-    &bull; <strong>Real OpenAI Skydive (22 live episodes):</strong> Clears quasi-static <code>T0</code> at <strong>75.0% (6/8)</strong> &mdash; including a blazing <strong>1.50 s</strong> clear in 2 clicks (faster than human <code>2.20 s</code>!), proving zero browser-UI bottleneck. Yet its real control cadence averages <strong>1,543.8 ms (0.65 Hz)</strong> &mdash; 5&ndash;10&times; slower than our generous <code>100&ndash;300 ms</code> <code>Oracle-Skydive</code> ceiling &mdash; and collapses to <strong>0.0% (0/14)</strong> across every single physical hard wall (<code>T1a: 0/5</code>, <code>T1b: 0/3</code>, <code>T2: 0/3</code>, <code>T3: 0/3</code> with 100% cliff crashes in 0.34&ndash;0.70 s).<br/>
-    &bull; <strong>Human &ldquo;Esports Reaction&rdquo; Challenge (12 live episodes, <code>&lt;1 ms</code> UI):</strong> Clears <code>T0</code> at <strong>100% (2.20 s)</strong> and reaches rapid <strong>68.4 ms (~14.6 Hz)</strong> keypress bursts (overall median <code>124.5 ms</code>), yet biological visual-motor latency (<strong>~180&ndash;250 ms</strong>) still hits the <em>exact same ~75 ms Bode/Nyquist wall</em> across <code>T1a–T3</code> (<strong>0/11 = 0.0%</strong>: <code>T1a 0/3</code>, <code>T1b 0/2</code>, <code>T2 0/4</code> best 1.36 s, <code>T3 0/2</code>). Notably, on <code>T3</code> Ice-Cliff, human survival jumped <strong>7&times; in one trial</strong> (<code>0.36 s &rarr; 2.54 s</code>, 127 steps) as soon as the human brain internalized icy inertia and began pre-braking!
+    &bull; <strong>Real OpenAI Skydive (22 live episodes):</strong> Clears quasi-static <code>T0</code> at <strong>75.0% (6/8, mean 3.58 s across all runs; 1.50 s best on straight-shot doorway alignment)</strong> &mdash; confirming UI legibility, yet <strong>still failing 25% of even the simplest task</strong> as <code>1.5&ndash;3.5 s</code> pauses slam into the divider wall and time out! Across all 22 runs, its real control cadence averages <strong>1,543.8 ms (0.65 Hz)</strong> &mdash; 5&ndash;10&times; slower than our generous <code>100&ndash;300 ms</code> <code>Oracle-Skydive</code> ceiling &mdash; and collapses completely to <strong>0.0% (0/14)</strong> across every physical hard wall (<code>T1a: 0/5</code>, <code>T1b: 0/3</code>, <code>T2: 0/3</code>, <code>T3: 0/3</code> with 100% cliff crashes in 0.34&ndash;0.70 s).<br/>
+    &bull; <strong>Human &ldquo;Esports Reaction&rdquo; Challenge &mdash; Zoe (12 live episodes, <code>&lt;1 ms</code> UI):</strong> Clears <code>T0</code> cleanly at <strong>100% (2.20 s)</strong> and reaches rapid <strong>68.4 ms (~14.6 Hz)</strong> keypress bursts (overall median <code>124.5 ms</code>), yet biological visual-motor latency (<strong>~180&ndash;250 ms</strong>) still hits the <em>exact same ~75 ms Bode/Nyquist wall</em> across <code>T1a–T3</code> (<strong>0/11 = 0.0%</strong>: <code>T1a 0/3</code>, <code>T1b 0/2</code>, <code>T2 0/4</code> best 1.36 s, <code>T3 0/2</code>). Notably, on <code>T3</code> Ice-Cliff, Zoe's survival jumped <strong>7.1&times; in one trial</strong> (<code>0.36 s &rarr; 2.54 s</code>, 127 steps) as soon as the brain internalized icy inertia and began pre-braking!
   </div>
 
   <!-- SECTION 3.5: ESPORTS-STYLE ARCADE LEADERBOARD (HUMAN VS SKYDIVE VS VAJP) -->
