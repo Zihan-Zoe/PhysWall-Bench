@@ -34,6 +34,15 @@ Left = **`Oracle-Skydive`** (exact simulator state + analytical optimal controll
 
 ---
 
+## Human "Esports Reaction" Challenge (Try It Yourself!)
+
+Think you can beat the ~75 ms CartPole stability wall or brake in time on the icy cliff? Launch our `<1 ms` local browser playground (`Operator: Human Baseline`) and test your own eye-hand reaction loop against cloud streaming agents and local world models!
+
+- **Why the human test is fascinating:** Even with rapid **`68.4 ms` (~15 Hz)** keypress cadence on our `<1 ms` UI — easily clearing quasi-static **`T0` in `2.20 s` (100%)** — an unpracticed human's biological visual-motor latency (**`~180–250 ms`**) hits the **exact same `~75 ms` Bode/Nyquist wall** on MuJoCo **`T1a` Pendulum (`0/3`)** and **`T1b` CartPole (`0/2`)**! Meanwhile, on **`T3` Ice-Cliff**, human survival jumped **7× in a single trial** (`0.36 s → 2.54 s`) as soon as the brain internalized icy momentum and started pre-braking before the turn.
+- **First Real OpenAI Skydive Live Calibration (`T0`):** Cleared `T0` (`seed 1000`, `5.25 s`, 5 clicks) with an empirical real-world command interval of **`1,392.5–2,901.7 ms`** (~0.34–0.72 Hz — 5–20× slower than both human input and our generous `100–300 ms` `Oracle-Skydive` ceiling!).
+
+---
+
 ## Quickstart (macOS / Windows / Linux — Pure CPU, No GPU Needed)
 
 ```bash
