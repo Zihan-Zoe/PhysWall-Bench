@@ -16,21 +16,7 @@
 > 2. **Pure Pixels Break Velocity Grounding:** Remove exact numbers while keeping time paused → accuracy plunges on dynamic visual tasks.
 > 3. **Real-Time Physics Never Presses Pause:** At `1×` speed, slow cloud reasoning and reactive visual servoing both collapse — making **fast edge-local internal dynamics & forward lookahead** physically indispensable.
 
-🌐 **Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Full Interactive Rank Leaderboard (Overall & 5 Games):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Report:** [`docs/report.html`](docs/report.html)
-
----
-
-## 🏆 Overall Real-Time Rank Leaderboard
-
-Ranked by our **Multi-Metric PhysWall Index** (combining Physical Wall SR, Control Rate, Survival Endurance, and Clear Speed — open [`docs/leaderboard.html`](docs/leaderboard.html) for interactive sorting, all 5 individual game leaderboards, and live JSON self-testing!):
-
-| Rank | Contender | PhysWall Index | Wall SR (`T1a–T3`) | Control Rate | `T0` Best Clear | `T3` Best Survival |
-|---:|---|---:|---:|---:|---:|---:|
-| **#1** | **`Oracle Ideal (0 ms + MPC)`** *(Exact-State Ceiling)* | **84.8** | 75.0% | 100.0 Hz | 0.90 s | 3.34 s |
-| **#2** | **`Ref. VAJP (1.9M Edge WM)`** *(Pixels Only)* | **80.7** | **64.0%** | **87.0 Hz** | 1.15 s | **3.06 s** (`0%` crash) |
-| **#3** | **`Zoe`** *(Human · Zero-Shot, `<1 ms` UI)* | **38.9** | 0.0% | **8.0 Hz** (`14.6 Hz` peak) | 2.20 s | **2.54 s** (`7.1×` adapt) |
-| **#4** | **`Oracle-Skydive (200 ms)`** *(Exact-State Cloud Bound)* | **38.1** | 2.0% | 5.0 Hz | 0.90 s | 0.92 s |
-| **#5** | **`Real OpenAI Skydive`** *(Live Desktop · 22 Eps)* | **25.2** | 0.0% | 0.65 Hz | 1.50 s | 0.70 s |
+🌐 **Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Interactive Rank Leaderboard (Overall & 5 Games):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Report:** [`docs/report.html`](docs/report.html)
 
 ---
 
@@ -103,3 +89,6 @@ python -m physwall_bench.web_playground                      # Live browser play
 
 ## Reference
 - **Ref. VAJP:** Zihan Jin, Dongze Ye, Shawn Li, Yuehan Qin, Defu Cao, and Yue Zhao, [*Masked Video-Action Prediction*](https://arxiv.org/pdf/2612.29977), `arXiv:2612.29977`, 2026.
+
+## License
+This benchmark is released under the [MIT License](LICENSE).
