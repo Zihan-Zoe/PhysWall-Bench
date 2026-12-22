@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > [!IMPORTANT]
-> ## Core Finding: An Internal Dynamics Model & Quantitative Forward Lookahead Are Physically Indispensable (Not Just Faster Networks!)
+> ## Core Finding: Internal Dynamics & Forward Lookahead Are Physically Indispensable
 >
 > **Even at strictly `0 ms` transmission latency (infinite network speed!) with exact simulator state**, purely reactive visual servoing **still collapses to `0%`** whenever physical survival requires:
 >
