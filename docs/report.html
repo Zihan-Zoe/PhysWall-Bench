@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Report — PhysWall-Bench</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      padding: 12px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; font-weight: 600; margin-right: 16px; }
+    .topbar a:hover { text-decoration: underline; }
+    .paper {
+      max-width: 920px;
+      margin: 28px auto 70px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 46px 52px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+    @media (max-width: 720px) { .paper { padding: 26px 20px; margin: 14px; } }
+    h1 { font-size: 1.92rem; line-height: 1.24; text-align: center; margin: 0 0 10px; }
+    .meta {
+      text-align: center; color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem; margin-bottom: 24px;
+    }
+    .abstract {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      padding: 16px 20px; margin: 20px 0 28px; font-size: 0.95rem; border-radius: 6px;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.24rem; margin: 34px 0 10px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border); color: var(--ink);
+    }
+    figure { margin: 22px 0; text-align: center; }
+    figure img { width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+    figcaption {
+      margin-top: 8px; font-size: 0.87rem; color: var(--muted); text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin: 18px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.86rem;
+    }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .win { color: #15803d; font-weight: 700; }
+    .fail { color: #b91c1c; font-weight: 700; }
+    .box {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+      border-radius: 6px; padding: 14px 18px; margin: 16px 0; font-size: 0.93rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: #f1f5f9; padding: 1px 4px; border-radius: 4px;
+    }
+    ol.refs li { margin-bottom: 8px; font-size: 0.9rem; }
+    @media print { .topbar { display: none; } .paper { box-shadow: none; border: none; margin: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <a href="index.html">&larr; Project Page (Animated GIFs)</a>
+    <a href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">Code (GitHub)</a>
+    <a href="https://arxiv.org/pdf/2612.29977" target="_blank">Ref. VAJP Paper (arXiv:2612.29977)</a>
+  </div>
+  <div style="color:#64748b;">PhysWall-Bench Technical Report &middot; December 2026</div>
+</div>
+
+<article class="paper">
+  <h1>PhysWall-Bench: Quantifying the Three Physical Hard Walls of Streaming Multimodal Visual Servoing</h1>
+  <div class="meta">
+    Zihan Jin &middot; University of Southern California &middot; December 2026<br/>
+    Project Page: <a href="index.html">index.html</a> &middot;
+    Code: <a href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">github.com/Zihan-Zoe/PhysWall-Bench</a>
+  </div>
+
+  <div class="abstract">
+    <strong>Abstract.</strong> Real-time streaming multimodal agents&mdash;exemplified by desktop visual-servoing systems such as OpenAI's <em>Skydive</em>&mdash;achieve strong zero-shot competence on quasi-static interfaces by streaming live video frames to a cloud foundation model. Through strict controlled isolation across a quasi-static calibration control (<code>T0</code>) and four dynamic tasks (<code>T1a, T1b, T2, T3</code>), <strong>PhysWall-Bench</strong> proves that <strong>an internal dynamics model and quantitative forward lookahead are physically indispensable</strong>&mdash;not merely faster networks. Rather than testing brittle open-weight VLM strawmen, we evaluate two idealized zero-perception-error theoretical upper bounds reading exact simulator state (<code>Oracle-Skydive</code> Reactive and <code>Oracle-MPC</code> Lookahead, scoring 100.0% at <code>0 ms</code> on every task and 100.0% at <code>200 ms</code> on <code>T0</code>). Across 50 held-out seeds per task, <code>Oracle-Skydive</code> drops from 100% &rarr; 0% at &ge;100 ms delay on MuJoCo CartPole, drops to 0% under &ge;200 ms camera blackout even at strictly <code>0 ms</code> latency, and suffers 100% fatal crashes under <code>0 ms</code> reactive control or <code>200 ms</code> MPC on Ice-Cliff. As an edge-local pixel solvability reference, a compact 1.9M local world model (<code>Ref. VAJP</code>, <em>Masked Video-Action Prediction</em>, arXiv:2612.29977) sustains 84&ndash;98% blind survival (vs. 30&ndash;38% for an identically trained <code>Pure-BC</code> ablation) and achieves 100.0% safe Ice-Cliff traversal (0.0% crashes).
+  </div>
+
+  <h2>1. What Have We Proved? An Internal Dynamics Model &amp; Forward Lookahead Are Indispensable</h2>
+  <p>
+    Streaming cloud visual servoing excels on slow, heavily damped tasks (<code>T0</code>). By holding transmission latency at <strong>0 ms (infinite transmission speed)</strong> with exact simulator state in Axes 2 and 3, PhysWall-Bench proves that <strong>an internal dynamics model and quantitative forward lookahead are physically indispensable</strong>. Even at 0 ms, purely reactive visual servoing collapses to 0% whenever physical survival requires <strong>internal forward dynamics imagination</strong> to bridge camera occlusion (Axis 2) or <strong>multi-step forward lookahead (mental preplay)</strong> to brake before an irreversible cliff (Axis 3), alongside local high-frequency bandwidth on unstable dynamics (Axis 1).
+  </p>
+
+  <figure>
+    <img src="assets/fig_task_gallery.png" alt="Figure 1: PhysWall-Bench Visual Task Gallery" />
+    <figcaption>
+      <strong>Figure 1: Visual Task Gallery &amp; Concrete Rollout Examples (Identical Held-Out Seeds <code>1000..1049</code>; Left = <code>Oracle-Skydive</code>, Right = <code>Ref. VAJP</code>).</strong> Live animated GIF comparisons are hosted on the <a href="index.html">Project Page</a>.
+    </figcaption>
+  </figure>
+
+  <h2>2. Master Success Rate Table (50 Fixed Held-Out Seeds per Task)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Axis &amp; Task</th>
+        <th>Controlled Ideal Conditions &amp; Stress</th>
+        <th class="num">Oracle Upper Bound</th>
+        <th class="num">Real OpenAI Skydive</th>
+        <th class="num">Ref. VAJP (Pixels)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A0 &middot; T0</strong> TwoRoom</td>
+        <td>200 ms latency (quasi-static calibration)</td>
+        <td class="num win">100.0%</td>
+        <td class="num"><em>Live pending</em></td>
+        <td class="num win">86.0% (3.5 ms)</td>
+      </tr>
+      <tr>
+        <td><strong>A1a &middot; T1a</strong> Pendulum</td>
+        <td>200 / 300 ms delay (0 ms = 100%)</td>
+        <td class="num fail">8.0% / 4.0%</td>
+        <td class="num"><em>Live pending</em></td>
+        <td class="num win">30.0% (3.6 ms)</td>
+      </tr>
+      <tr>
+        <td><strong>A1b &middot; T1b</strong> CartPole</td>
+        <td>80 / &ge;100 ms delay (0 ms = 100%)</td>
+        <td class="num fail">2.0% / 0.0%</td>
+        <td class="num"><em>Live pending</em></td>
+        <td class="num win">42.0% (3.6 ms)</td>
+      </tr>
+      <tr>
+        <td><strong>A2 &middot; T2</strong> Blind-CartPole</td>
+        <td><strong>0 ms lat.</strong>, 200 / 300 / 400 ms blackout</td>
+        <td class="num fail">0% / 0% / 0%</td>
+        <td class="num"><em>Live pending</em></td>
+        <td class="num win">98% / 84% / 88%</td>
+      </tr>
+      <tr>
+        <td><strong>A2 &middot; T2</strong> Ablation</td>
+        <td><code>Pure-BC</code> (No Fwd WM), same 200 demos</td>
+        <td class="num">&mdash;</td>
+        <td class="num">&mdash;</td>
+        <td class="num">38% / 36% / 30%</td>
+      </tr>
+      <tr>
+        <td><strong>A3 &middot; T3</strong> Ice-Cliff</td>
+        <td><code>Oracle-Skydive</code> Reactive (<strong>0 ms</strong>)</td>
+        <td class="num fail">0.0% (100% crash)</td>
+        <td class="num"><em>Live pending</em></td>
+        <td class="num win">100.0% (0% crash)</td>
+      </tr>
+      <tr>
+        <td><strong>A3 &middot; T3</strong> Ice-Cliff</td>
+        <td><code>Oracle-MPC</code> Lookahead (0 ms / 200 ms)</td>
+        <td class="num">100.0% / <span class="fail">0.0%</span></td>
+        <td class="num">&mdash;</td>
+        <td class="num">&mdash;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Model Configurations &amp; Fairness Analysis</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Input Modality</th>
+        <th>Training &amp; Pretraining</th>
+        <th>Scientific Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Oracle-Skydive</code> (Reactive)</td>
+        <td>Exact simulator state (<code>qpos, qvel</code>)</td>
+        <td>Exact analytical optimal policy (infinite task knowledge, 100% at 0 ms on T0&ndash;T2)</td>
+        <td>Primary zero-perception-error theoretical upper bound under latency, blackout, or myopic steering.</td>
+      </tr>
+      <tr>
+        <td><code>Oracle-MPC</code> (Lookahead, T3)</td>
+        <td>Exact simulator state</td>
+        <td>Exact analytical multi-step braking lookahead (100% SR / 0% crash at 0 ms)</td>
+        <td>Certifies T3 is 100% solvable at 0 ms with lookahead, yet crashes 100% at 200 ms cloud delay.</td>
+      </tr>
+      <tr>
+        <td><code>Ref. VAJP</code> [1]</td>
+        <td>Raw 224&times;224 RGB + local proprio</td>
+        <td>Frozen pretrained <code>DINOv2-S/14</code> + 1.90M backbone trained <em>from scratch per task</em> (~2 min) on 180&ndash;220 demos (disjoint seeds <code>100..599</code>; zero robotics pretraining)</td>
+        <td>Edge-local pixel solvability reference (3.6 ms model / 11.5 ms e2e) crossing walls where <code>Oracle-Skydive</code> scores 0%.</td>
+      </tr>
+      <tr>
+        <td><code>Pure-BC</code> (No WM, T2)</td>
+        <td>Identical to <code>Ref. VAJP</code></td>
+        <td>Identical 1.90M backbone, frozen DINOv2, and same 180&ndash;220 demos (forward WM loss removed)</td>
+        <td>Strictly apples-to-apples ablation isolating forward dynamics imagination (84&ndash;98% vs. 30&ndash;38%).</td>
+      </tr>
+      <tr>
+        <td>Real OpenAI Skydive</td>
+        <td>Live Chrome screen video</td>
+        <td>Zero-shot commercial streaming desktop model</td>
+        <td>Live verification of T0 calibration and empirical cloud latency via pure-CPU <code>web_playground.py</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <strong>Fairness Disclosure:</strong> Comparing a task-trained local model head-to-head against a zero-shot commercial model as a &ldquo;zero-shot leaderboard&rdquo; would be unfair, and PhysWall-Bench explicitly avoids that claim. The proof of the three physical walls compares against <strong><code>Oracle-Skydive</code></strong> (given exact physics and analytical optimal policies&mdash;strictly <em>more</em> task knowledge than 200 demos!), which still collapses to 0%. On <code>T2</code>, <code>Pure-BC</code> trains on the <em>exact same 200 demos</em> as <code>Ref. VAJP</code> and fails (30&ndash;38%). <code>Ref. VAJP</code> serves strictly as an edge-local pixel solvability existence proof.
+  </div>
+
+  <h2>4. Full Phase-Transition Diagnostic Curves</h2>
+  <figure>
+    <img src="assets/fig_physwall_hero.png" alt="Figure 2: PhysWall-Bench Diagnostic Curves" />
+    <figcaption>
+      <strong>Figure 2: Full Latency, Zero-Latency Blackout, and Irreversible Safety Phase-Transition Sweeps (50 held-out seeds per task).</strong>
+    </figcaption>
+  </figure>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Zihan Jin, Dongze Ye, Shawn Li, Yuehan Qin, Defu Cao, and Yue Zhao. <em>Masked Video-Action Prediction</em>. arXiv preprint <a href="https://arxiv.org/abs/2612.29977" target="_blank">arXiv:2612.29977</a>, 2026.</li>
+    <li>Yuval Tassa et al. <em>DeepMind Control Suite</em>. arXiv preprint <a href="https://arxiv.org/abs/1801.00690" target="_blank">arXiv:1801.00690</a>, 2018.</li>
+  </ol>
+</article>
+
+</body>
+</html>
