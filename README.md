@@ -62,6 +62,24 @@ Unedited recordings from our `<1 ms` local browser testbed. Even on the **easies
 
 ---
 
+## Counterfactual Control: What If We Freeze Time? (`0 ms` Turn-Based, 57 Episodes)
+
+*"Did Skydive fail `T1b`/`T2`/`T3` because GPT-6 doesn't understand physics, or because real-time physics refuses to pause?"*
+We ran a **57-episode counterfactual control** on the **exact same physics** with time **completely paused between every move** (`0 ms` delay; `60 ms/turn` on `R1b`/`R2`, `100 ms/turn` on `R3`):
+
+| Task (Identical Physics) | Real-Time (`1×`) Real Skydive | `0 ms` Pause · Pure Visual | `0 ms` Pause · Visual + Exact State |
+|---|---:|---:|---:|
+| **`T1b / R1b`** CartPole-Swingup | **`0.0%`** (`0/3`) | Skydive: **`0.0%`** (`0/2`) | Skydive: **`100.0%`** (`2/2`) *(emergent action chunking!)* |
+| **`T2 / R2`** Blind-CartPole (300ms) | **`0.0%`** (`0/3`) | Skydive: `33.3%` (`1/3`) · `gpt-6.2-sol`: **`0.0%`** (`0/3`) · `Qwen3-VL-8B`: `0.0%` | Skydive: **`100.0%`** (`3/3`) · `gpt-6.2-sol`: **`100.0%`** (`3/3`) · `Qwen3-VL-8B`: `0.0%` |
+| **`T3 / R3`** Ice-Cliff Braking | **`0.0%`** (`0/3`) | Skydive: **`100.0%`** (`2/2`) · `gpt-6.2-sol`: **`100.0%`** (`3/3`) · `Qwen3-VL-8B`: `0.0%` | Skydive: **`100.0%`** (`3/3`) · `gpt-6.2-sol`: **`100.0%`** (`3/3`) · `Qwen3-VL-8B`: `0.0%` |
+
+![Turn-Based R1b Real Skydive With Numbers vs Pure Pixels](results/live_gifs/turnbased_R1b_skydive_state_vs_visual.gif)
+
+- **Frontier GPT-6 models *do* have offline System-2 physics reasoning** — freeze time + show exact state, and both Real Skydive (`8/8 = 100%`) and `gpt-6.2-sol` (`8/8 = 100%` across `R0/R2/R3`) nail inertial braking, blind extrapolation, and swing-up (Skydive even autonomously switched the HUD dropdown to Physics Numbers in unrestricted visual trials and invented 4/8/10-click action chunking!).
+- **Yet two hard walls remain:** (1) `gpt-6.2-sol` takes **`1.8–2.7 s` per `0.06–0.10 s` step** (**25–35× slower than real time**, **~750× slower** than `3.6 ms` local `Ref. VAJP`), collapsing `100% → 0%` at 1× speed; (2) even at `0 ms` pause, removing exact numbers causes a sharp **visual-to-velocity grounding cliff** (`R1b`: `100% → 0%`; `R2`: `100% → 0–33%`).
+
+---
+
 ## Human "Esports Reaction" Challenge & Arcade Leaderboard (Try It Yourself!)
 
 Think you can beat the ~75 ms CartPole stability wall or brake in time on the icy cliff? Launch our `<1 ms` local browser playground (`Operator: Human Baseline`) and benchmark your real reaction speed against **Real OpenAI Skydive** and **`Ref. VAJP`**:

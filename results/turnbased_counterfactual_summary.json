@@ -1,0 +1,117 @@
+{
+  "protocol": "0-Delay Turn-Based Counterfactual Control (physics pauses between every move)",
+  "turn_step_ms": {
+    "R0": 100,
+    "R1b": 60,
+    "R2": 60,
+    "R3": 100
+  },
+  "total_turnbased_episodes": 57,
+  "models": {
+    "Real OpenAI Skydive (15 eps)": {
+      "R1b_visual": {
+        "sr": 0.0,
+        "n": 2,
+        "note": "0/2 pure visual"
+      },
+      "R1b_visual_plus_state": {
+        "sr": 100.0,
+        "n": 2,
+        "note": "2/2 with autonomous multi-step action chunking (4/8/10 rapid bursts)"
+      },
+      "R2_visual": {
+        "sr": 33.3,
+        "n": 3,
+        "note": "1/3 pure visual (300ms blackout)"
+      },
+      "R2_visual_plus_state": {
+        "sr": 100.0,
+        "n": 3,
+        "note": "3/3 exact state (autonomously switched HUD dropdown in unrestricted runs)"
+      },
+      "R3_visual": {
+        "sr": 100.0,
+        "n": 2,
+        "med_think_ms": 1626.7,
+        "note": "2/2 with explicit 0.25s velocity arrow"
+      },
+      "R3_visual_plus_state": {
+        "sr": 100.0,
+        "n": 3,
+        "med_think_ms": 684.2
+      }
+    },
+    "gpt-6.2-sol (16 eps, reasoning_effort=low)": {
+      "R0_visual": {
+        "sr": 100.0,
+        "n": 2,
+        "med_think_ms": 1869.0
+      },
+      "R0_visual_plus_state": {
+        "sr": 100.0,
+        "n": 2,
+        "med_think_ms": 1686.0
+      },
+      "R2_visual": {
+        "sr": 0.0,
+        "n": 3,
+        "med_think_ms": 1811.0,
+        "mean_t_sec": 1.83
+      },
+      "R2_visual_plus_state": {
+        "sr": 100.0,
+        "n": 3,
+        "med_think_ms": 1774.0,
+        "mean_t_sec": 2.5
+      },
+      "R3_visual": {
+        "sr": 100.0,
+        "n": 3,
+        "med_think_ms": 2712.0,
+        "mean_turns": 25.0
+      },
+      "R3_visual_plus_state": {
+        "sr": 100.0,
+        "n": 3,
+        "med_think_ms": 2179.0,
+        "mean_turns": 23.0
+      }
+    },
+    "Qwen3-VL-8B-Instruct (26 eps, offline local)": {
+      "R0_visual": {
+        "sr": 0.0,
+        "n": 3,
+        "med_think_ms": 1261.0
+      },
+      "R0_visual_plus_state": {
+        "sr": 33.3,
+        "n": 3,
+        "med_think_ms": 1257.0
+      },
+      "R2_visual": {
+        "sr": 0.0,
+        "n": 5,
+        "med_think_ms": 1086.0,
+        "mean_t_sec": 0.89
+      },
+      "R2_visual_plus_state": {
+        "sr": 0.0,
+        "n": 5,
+        "med_think_ms": 1174.0,
+        "mean_t_sec": 1.11
+      },
+      "R3_visual": {
+        "sr": 0.0,
+        "n": 5,
+        "med_think_ms": 1289.0,
+        "mean_t_sec": 0.6
+      },
+      "R3_visual_plus_state": {
+        "sr": 0.0,
+        "n": 5,
+        "med_think_ms": 1397.0,
+        "mean_t_sec": 1.02
+      }
+    }
+  }
+}

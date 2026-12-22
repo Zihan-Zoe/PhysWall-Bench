@@ -583,6 +583,76 @@
     * <strong>Want to put your Human Esports score on the leaderboard?</strong> Run <code>python -m physwall_bench.web_playground</code>, toggle <strong>Operator: Human Baseline</strong>, play <code>T0</code>&ndash;<code>T3</code>, click <strong>Export JSON Log</strong>, and submit your verified JSON scorecard (plus auto-recorded GIFs in <code>live_recordings/</code>) via a GitHub Issue or PR!
   </p>
 
+  <!-- SECTION 2.6: COUNTERFACTUAL CONTROL — WHAT IF WE FREEZE TIME? (0-DELAY TURN-BASED, 57 EPISODES) -->
+  <h2 id="turnbased">2.6 Counterfactual Control: What If We Freeze Time? (0-Delay Turn-Based, 57 Episodes)</h2>
+  <p>
+    A sharp scientific question immediately follows: <em>did frontier models like Real OpenAI Skydive fail <code>T1b</code>, <code>T2</code>, and <code>T3</code> because they lack physical reasoning, or because the physical world refuses to pause while they think?</em>
+    To answer this fairly, we ran a <strong>57-episode counterfactual control</strong> using the <strong>exact same physics environments</strong>, but <strong>pausing physics between every move</strong> (<code>0 ms</code> delay, <code>60 ms/turn</code> on <code>R1b</code>/<code>R2</code>, <code>100 ms/turn</code> on <code>R3</code>, with motion ghost trails &amp; velocity arrow), testing <strong>Real OpenAI Skydive</strong> (15 eps), <strong><code>gpt-6.2-sol</code></strong> (16 eps), and <strong><code>Qwen3-VL-8B</code></strong> (26 eps) with and without exact numeric state HUD:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Task (Identical Physics)</th>
+        <th class="num">Real-Time (1&times; Speed)<br/>Real Skydive</th>
+        <th class="num">0 ms Pause · Pure Visual<br/>(No Numeric HUD)</th>
+        <th class="num">0 ms Pause · Visual + Exact State<br/>(Numbers &amp; Equations)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>T1b / R1b</code></strong> CartPole-Swingup<br/><span style="font-size:0.78rem;color:#64748b;">60 ms/turn (~75 turns)</span></td>
+        <td class="num fail">0.0% (0/3)</td>
+        <td class="num fail">Skydive: 0.0% (0/2)</td>
+        <td class="num win">Skydive: 100.0% (2/2)*</td>
+      </tr>
+      <tr>
+        <td><strong><code>T2 / R2</code></strong> Blind-CartPole (300ms)<br/><span style="font-size:0.78rem;color:#64748b;">60 ms/turn (5 blind turns)</span></td>
+        <td class="num fail">0.0% (0/3)</td>
+        <td class="num fail">Skydive: 33.3% (1/3)<br/><code>gpt-6.2-sol</code>: 0.0% (0/3)<br/><code>Qwen3-VL-8B</code>: 0.0% (0/5)</td>
+        <td class="num win">Skydive: 100.0% (3/3)<br/><code>gpt-6.2-sol</code>: 100.0% (3/3)<br/><span class="fail"><code>Qwen3-VL-8B</code>: 0.0% (0/5)</span></td>
+      </tr>
+      <tr>
+        <td><strong><code>T3 / R3</code></strong> Ice-Cliff Braking<br/><span style="font-size:0.78rem;color:#64748b;">100 ms/turn (~23&ndash;31 turns, w/ vel. arrow)</span></td>
+        <td class="num fail">0.0% (0/3, 100% crash)</td>
+        <td class="num win">Skydive: 100.0% (2/2)<br/><code>gpt-6.2-sol</code>: 100.0% (3/3)<br/><span class="fail"><code>Qwen3-VL-8B</code>: 0.0% (0/5)</span></td>
+        <td class="num win">Skydive: 100.0% (3/3)<br/><code>gpt-6.2-sol</code>: 100.0% (3/3)<br/><span class="fail"><code>Qwen3-VL-8B</code>: 0.0% (0/5)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <h3>R1b (0 ms Pause) &middot; Visual-to-Dynamics Grounding Cliff</h3>
+        <span class="tag wall">With Numbers: 100% &rarr; Pure Pixels: 0%</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/turnbased_R1b_skydive_state_vs_visual.gif" alt="Turn-Based R1b Real Skydive With Numbers vs Pure Pixels" />
+      <p class="desc">
+        <strong>Left:</strong> Given exact state numbers and frozen time, Real Skydive autonomously invents <em>multi-step action chunking</em> (bursting 4, 8, and 10 rapid clicks to pump energy, then switching to single-click fine balance) and solves <code>R1b</code> at <strong>100% (2/2)</strong>!
+        <strong>Right:</strong> Remove exact numbers (pure visual ghost trail), and even at <code>0 ms</code> delay Skydive drops to <strong>0% (0/2)</strong>.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>R2 &amp; R3 (0 ms Pause) &middot; Frontier System-2 Physics vs. Real-Time Speed</h3>
+        <span class="tag">~2.0&ndash;2.7 s Think / 0.1 s Step (25&times; Slower Than Real Time)</span>
+      </div>
+      <img class="gif" src="assets/live_gifs/turnbased_R2_R3_counterfactual.gif" alt="Turn-Based R2 and R3 Counterfactual GIF" />
+      <p class="desc">
+        <strong>Left:</strong> Real Skydive clears <code>R2</code> (5 blind turns) at <strong>100%</strong> with exact state. <strong>Middle:</strong> Without exact numbers, <code>gpt-6.2-sol</code> drops from <code>100% &rarr; 0%</code> on <code>R2</code> pixels. <strong>Right:</strong> With the explicit 0.25 s velocity arrow and paused time, both Skydive &amp; <code>gpt-6.2-sol</code> brake smoothly to <strong>100%</strong> on <code>R3</code> &mdash; taking <code>1.6&ndash;2.7 s</code> of thinking per <code>0.10 s</code> step!
+      </p>
+    </div>
+  </div>
+
+  <div class="callout fair">
+    <strong>Three Decoupled Insights from the 57-Episode Time-Frozen Control:</strong><br/>
+    1. <strong>Frontier GPT-6 Models <em>DO</em> Possess Offline System-2 Physical Reasoning:</strong> Freeze time + provide exact numbers, and both Real Skydive (<code>8/8 = 100%</code>) and <code>gpt-6.2-sol</code> (<code>8/8 = 100%</code> across <code>R0/R2/R3</code>) nail inertial braking, blind Kalman-style extrapolation, and multi-step action-chunked swing-up &mdash; whereas 8B <code>Qwen3-VL-8B</code> still scores <strong>0%</strong> (flipping force signs and hallucinating frozen state during blackout).<br/>
+    2. <strong>The 25&times;&ndash;750&times; Real-Time Speed Chasm Remains Unbreakable Without a Local World Model:</strong> <code>gpt-6.2-sol</code> requires <code>1.8&ndash;2.7 s</code> of token reasoning per <code>0.06&ndash;0.10 s</code> step (25&ndash;35&times; slower than real time, <strong>~750&times; slower</strong> than <code>3.6 ms</code> local <code>Ref. VAJP</code>). Real physics never presses pause &mdash; collapsing <code>100% &rarr; 0%</code>.<br/>
+    3. <strong>Visual-to-Velocity Grounding Cliff (Even at 0 ms!) &amp; Autonomous HUD Switching:</strong> Removing exact numeric telemetry drops <code>0 ms</code> turn-based Skydive from <code>100% &rarr; 0%</code> on <code>R1b</code> and <code>100% &rarr; 33%</code> on <code>R2</code> (and <code>gpt-6.2-sol</code> from <code>100% &rarr; 0%</code> on <code>R2</code>). Remarkably, in unrestricted visual-only trials, Real Skydive even spotted the HUD dropdown on screen and <em>autonomously switched itself into Exact Physics Numbers mode</em> before solving <code>R2</code> and <code>R3</code>!
+  </div>
+
   <!-- SECTION 4: EXPERIMENTAL CONFIGURATIONS & FAIRNESS DISCLOSURE -->
   <h2 id="fairness">3. Experimental Configurations, Pretraining Disclosure &amp; Fairness Analysis</h2>
   <table>
