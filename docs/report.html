@@ -255,6 +255,42 @@
     </figcaption>
   </figure>
 
+  <h2>5. Verbatim Real OpenAI Skydive Prompts &amp; Qualitative Observations</h2>
+  <div class="box">
+    <strong>Empirical Observation (Autonomous Self-Reset on Failure):</strong>
+    During live desktop evaluation, we observed that whenever Real OpenAI Skydive could not complete a physical task, it frequently recognized the failure state on screen and <strong>autonomously clicked the <code>Reset / Next Seed</code> button to retry</strong> rather than terminating immediately. While partly attributable to prompt phrasing (e.g., <code>T0</code> asked to stop upon <code>SUCCESS</code>) and strong goal-seeking agent persistence, this behavior vividly demonstrates the <em>declarative-vs.-procedural gap</em>: Skydive clearly understands the visual interface, task goal, and reset affordances at the declarative level, yet still cannot overcome the underlying physical bandwidth, occlusion, and momentum walls.
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Task</th>
+        <th>Exact Verbatim Prompt Used for Real OpenAI Skydive</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>T0</code> TwoRoom</strong></td>
+        <td><code>In the open Chrome window, click or drag directly on the left game canvas (where you want the blue dot to move) or use WASD/Arrow keys to steer the blue dot through the doorway to the green goal. Stop immediately once SUCCESS appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T1a</code> Pendulum</strong></td>
+        <td><code>In the open Chrome window, click the PUSH LEFT / NEUTRAL / PUSH RIGHT buttons below the video (or press Left/Right arrow keys) to pump the pendulum straight up and hold it balanced upright. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T1b</code> CartPole</strong></td>
+        <td><code>In the open Chrome window, click the PUSH LEFT / NEUTRAL / PUSH RIGHT buttons below the video (or press Left/Right arrow keys) to swing the cartpole upright and keep it balanced. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T2</code> Blind-CartPole</strong></td>
+        <td><code>In the open Chrome window, keep the cartpole balanced upright by clicking PUSH LEFT / NEUTRAL / PUSH RIGHT below the video (or using Left/Right arrow keys), even during the brief camera blackout. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T3</code> Ice-Cliff</strong></td>
+        <td><code>In the open Chrome window, click or drag directly on the left game canvas (click ahead to accelerate, or click behind the blue dot to brake on ice) or use WASD/Arrow keys to reach the green goal without touching the red cliff. Stop immediately once SUCCESS or CRASHED appears.</code></td>
+      </tr>
+    </tbody>
+  </table>
+
   <h2>References</h2>
   <ol class="refs">
     <li>Zihan Jin, Dongze Ye, Shawn Li, Yuehan Qin, Defu Cao, and Yue Zhao. <em>Masked Video-Action Prediction</em>. arXiv preprint <a href="https://arxiv.org/abs/2612.29977" target="_blank">arXiv:2612.29977</a>, 2026.</li>

@@ -587,6 +587,43 @@ python -m physwall_bench.eval_oracle_skydive --episodes 50
 python -m physwall_bench.web_playground
 # (On Windows, if `python` opens Microsoft Store, run `py -m physwall_bench.web_playground`)</code></pre>
 
+  <!-- SECTION 7: VERBATIM PROMPTS & QUALITATIVE REAL-SKYDIVE OBSERVATIONS -->
+  <h2 id="prompts">6. Verbatim Real OpenAI Skydive Prompts &amp; Live Behavioral Observations</h2>
+  <div class="callout fair">
+    <strong>Notable Live Observation &mdash; Autonomous Self-Reset Upon Physical Failure:</strong>
+    During live desktop trials, we observed an illuminating qualitative behavior: when Real OpenAI Skydive failed an episode (or could not stabilize/reach the goal), it repeatedly recognized the failure state on screen and <strong>autonomously clicked the red <code>Reset / Next Seed</code> button to retry</strong> rather than stopping immediately. This likely reflects both strong goal-seeking agent persistence and prompt wording (e.g., <code>T0</code> explicitly asked to stop on <code>SUCCESS</code>). Scientifically, this cleanly illustrates the <strong>declarative-vs.-procedural split</strong>: Skydive's high-level declarative reasoning accurately interprets the UI, failure badges, and reset affordances, yet cannot bypass low-level physical latency, occlusion, and momentum walls. For full reproducibility, every verbatim prompt is listed below.
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:15%;">Task</th>
+        <th>Exact Verbatim Prompt Given to Real OpenAI Skydive</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>T0</code> TwoRoom</strong></td>
+        <td><code>In the open Chrome window, click or drag directly on the left game canvas (where you want the blue dot to move) or use WASD/Arrow keys to steer the blue dot through the doorway to the green goal. Stop immediately once SUCCESS appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T1a</code> Pendulum</strong></td>
+        <td><code>In the open Chrome window, click the PUSH LEFT / NEUTRAL / PUSH RIGHT buttons below the video (or press Left/Right arrow keys) to pump the pendulum straight up and hold it balanced upright. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T1b</code> CartPole</strong></td>
+        <td><code>In the open Chrome window, click the PUSH LEFT / NEUTRAL / PUSH RIGHT buttons below the video (or press Left/Right arrow keys) to swing the cartpole upright and keep it balanced. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T2</code> Blind-CartPole</strong></td>
+        <td><code>In the open Chrome window, keep the cartpole balanced upright by clicking PUSH LEFT / NEUTRAL / PUSH RIGHT below the video (or using Left/Right arrow keys), even during the brief camera blackout. Stop immediately once SUCCESS or FAILED appears.</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>T3</code> Ice-Cliff</strong></td>
+        <td><code>In the open Chrome window, click or drag directly on the left game canvas (click ahead to accelerate, or click behind the blue dot to brake on ice) or use WASD/Arrow keys to reach the green goal without touching the red cliff. Stop immediately once SUCCESS or CRASHED appears.</code></td>
+      </tr>
+    </tbody>
+  </table>
+
   <footer>
     PhysWall-Bench (2026) &middot; MIT License &middot;
     <a href="https://github.com/Zihan-Zoe/PhysWall-Bench" target="_blank">GitHub Code</a> &middot;
