@@ -5,6 +5,7 @@
 [![Project Page](https://img.shields.io/badge/Project%20Page-Live%20Showcase-2563eb.svg)](https://zihan-zoe.github.io/PhysWall-Bench/)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Overall%20%26%20Per--Game-7c3aed.svg)](https://zihan-zoe.github.io/PhysWall-Bench/leaderboard.html)
 [![Technical Report](https://img.shields.io/badge/Technical%20Report-HTML%20Page-0f766e.svg)](https://zihan-zoe.github.io/PhysWall-Bench/report.html)
+[![Blog](https://img.shields.io/badge/Blog-EN%20%7C%20%E4%B8%AD%E6%96%87-f59e0b.svg)](https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics)
 [![Ref. VAJP Paper](https://img.shields.io/badge/Ref.%20VAJP-arXiv%3A2612.29977-b31b1b.svg)](https://arxiv.org/pdf/2612.29977)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -16,7 +17,7 @@
 > 2. **Pure Pixels Break Velocity Grounding:** Remove exact numbers while keeping time paused → accuracy plunges on dynamic visual tasks.
 > 3. **Real-Time Physics Never Presses Pause:** In **real time**, slow cloud reasoning and reactive visual servoing both collapse — making **fast edge-local internal dynamics & forward lookahead** physically indispensable.
 
-🌐 **Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Interactive Rank Leaderboard (Overall & 5 Games):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Report:** [`docs/report.html`](docs/report.html)
+🌐 **Project Page:** [`docs/index.html`](docs/index.html) &nbsp;|&nbsp; 🏆 **Interactive Rank Leaderboard (Overall & 5 Games):** [`docs/leaderboard.html`](docs/leaderboard.html) &nbsp;|&nbsp; 📄 **Report:** [`docs/report.html`](docs/report.html) &nbsp;|&nbsp; ✍️ **Blog:** [OpenAI Skydive Knows Physics. Why Can't It Balance a Pole?](https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics) ([中文](https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics&lang=zh))
 
 ---
 
